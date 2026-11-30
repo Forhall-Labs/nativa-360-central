@@ -1787,7 +1787,7 @@ const CONTENT_TABS = ["negocio", "promociones", "eventos", "multimedia"];
 function parseRoute() {
   const [rawSection = "", rawId = ""] = window.location.hash.replace(/^#\/?/, "").split("/");
   const known = MODULES.find((module) => module.id === rawSection)?.id;
-  const section = known ?? (rawSection ? "desconocida" : "");
+  const section = known ?? (rawSection ? "desconocida" : "inicio");
   return [section, resolveId(section, rawId)];
 }
 

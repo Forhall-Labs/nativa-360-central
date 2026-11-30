@@ -1585,3 +1585,8 @@ main {
     display: none;
   }
 }
+
+/* El contenido recibe el foco al cambiar de pantalla, sin mostrar un borde. */
+main:focus {
+  outline: none;
+}
