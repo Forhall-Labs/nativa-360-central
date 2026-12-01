@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel · Nativa 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      Prototipo navegable del panel de administración de Nativa 360.
+      Sigue ../ui-spec.md y cubre HU-08 a HU-15 y HU-27 a HU-34 (../user-stories.md).
+      Cuentas de prueba (contraseña nativa360):
+        admin@nativa360.com     Administrador
+        maria@nativa360.com     Empleada
+        santiago@nativa360.com  Propietario sin permisos administrativos
+        pedro@nativa360.com     Cuenta deshabilitada
+      Los datos son de ejemplo y se guardan en el navegador.
+    -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-orders" viewBox="0 0 24 24">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path
+          d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-4-4" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      <symbol id="i-money" viewBox="0 0 24 24">
+        <path d="M3 6h18v12H3zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 9v.01M18 15v.01" />
+      </symbol>
+      <symbol id="i-percent" viewBox="0 0 24 24">
+        <path d="M19 5 5 19M7 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM17 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
+      </symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM5.6 5.6l12.8 12.8" />
+      </symbol>
+    </svg>
+
+    <div class="shell" data-shell>
+      <aside class="side" data-side>
+        <a class="brand" href="#/" aria-label="Nativa 360, inicio del panel">Nativa 360</a>
+        <nav class="side__nav" aria-label="Módulos" data-nav></nav>
+        <div class="side__foot" data-side-foot></div>
+      </aside>
+
+      <div class="workspace">
+        <header class="bar">
+          <button class="bar__menu" type="button" data-do="menu" aria-expanded="false">Menú</button>
+          <div class="bar__demo">
+            <label for="ver-como">Ver como</label>
+            <select id="ver-como" data-role-switch></select>
+          </div>
+          <div class="bar__user" data-user></div>
+        </header>
+        <main class="content" id="contenido" tabindex="-1" data-view></main>
+      </div>
+    </div>
+
+    <div class="login" data-login hidden></div>
+
+    <dialog class="modal" data-modal></dialog>
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

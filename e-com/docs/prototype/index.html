@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tienda · Nativa 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      Prototipo navegable del comercio electrónico de Nativa 360.
+      Sigue ../ui-spec.md y cubre HU-02 a HU-07 y HU-22 a HU-26 (../user-stories.md).
+      Pantallas: catálogo, detalle, carrito, checkout, pedido registrado,
+      mis pedidos, ingreso y registro. Los datos son de ejemplo y el carrito,
+      la sesión y los pedidos se guardan en el navegador.
+      Cuenta de prueba: ana@correo.com / nativa360. Estado de error: ?demo=error.
+    -->
+
+    <!-- Íconos reutilizables -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" />
+        <path d="M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#app">Saltar al contenido</a>
+
+    <header class="topbar">
+      <div class="wrap topbar__row">
+        <a class="brand" href="#/" aria-label="Nativa 360, inicio de la tienda">Nativa 360</a>
+
+        <form class="search" role="search" data-search-form>
+          <label class="visually-hidden" for="buscar">Buscar productos</label>
+          <svg class="ic"><use href="#i-search" /></svg>
+          <input
+            id="buscar"
+            name="buscar"
+            type="search"
+            placeholder="Buscar productos"
+            autocomplete="off"
+            maxlength="100"
+          />
+        </form>
+
+        <nav class="topbar__actions" aria-label="Cuenta y carrito">
+          <a class="action" href="#/ingresar" data-account-link
+            ><span data-account-label>Ingresar</span></a
+          >
+          <a class="action" href="#/carrito">
+            <svg class="ic" aria-hidden="true"><use href="#i-cart" /></svg>
+            <span class="action__label">Carrito</span>
+            <span class="count" data-cart-count aria-live="polite">0</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app" class="wrap" tabindex="-1"></main>
+
+    <footer class="foot">
+      <div class="wrap foot__row">
+        <p>
+          <strong>Nativa 360</strong> · 50 m este de la Municipalidad de Pérez Zeledón · Tel.
+          2771-1234
+        </p>
+        <nav class="foot__links" aria-label="Más enlaces">
+          <a href="../../../landing/docs/prototype/index.html">Volver al sitio principal</a
+          ><a href="#/creditos">Créditos de las fotos</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
