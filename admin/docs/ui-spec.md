@@ -21,6 +21,9 @@ content, doctor visits and users.
   permissions of each one.
 - Data is kept in the browser; "Restablecer datos" in the side menu restores
   the example data.
+- Photos are placeholders shared with the online store prototype
+  (`e-com/docs/prototype/img/`), credited in its `#/creditos` screen. Dates are
+  relative to today.
 
 ## Visual identity
 

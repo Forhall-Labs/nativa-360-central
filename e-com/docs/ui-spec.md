@@ -17,6 +17,9 @@ WhatsApp message, and my orders.
 - The cart, session and orders are kept in the browser; use a private window
   to start from scratch.
 - `?demo=error` before the `#` simulates the API being down.
+- Photos in `prototype/img/` are placeholders from Wikimedia Commons; replace
+  them with the store's own photos. Authors and licenses are listed in
+  `#/creditos`, linked from the footer. Dates are relative to today.
 
 ## Visual identity
 

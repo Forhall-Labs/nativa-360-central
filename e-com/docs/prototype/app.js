@@ -33,8 +33,7 @@ const PRODUCTS = [
     categoria: "Vitaminas",
     precio: 8000,
     stock: 10,
-    pack: ["frasco", "#2b5c9e", "OMEGA 3"],
-    tinte: "#eaf2fb",
+    foto: "omega",
     resumen: "Aceite de pescado de alta pureza, 60 cápsulas blandas.",
   },
   {
@@ -43,9 +42,8 @@ const PRODUCTS = [
     categoria: "Vitaminas",
     precio: 6500,
     stock: 24,
-    pack: ["frasco", "#e98a2c", "VIT C"],
-    tinte: "#fdf1e4",
-    resumen: "Refuerza tus defensas todos los días. Frasco de 100 tabletas.",
+    foto: "vitamina-c",
+    resumen: "Frasco de 100 tabletas de liberación prolongada.",
   },
   {
     id: 3,
@@ -53,9 +51,8 @@ const PRODUCTS = [
     categoria: "Superalimentos",
     precio: 9500,
     stock: 8,
-    pack: ["bolsa", "#3a9a5b", "SPIRULINA"],
-    tinte: "#e4f4ea",
-    resumen: "Proteína vegetal y hierro para tus batidos, 250 g.",
+    foto: "espirulina",
+    resumen: "Polvo puro para batidos y jugos, 250 g.",
   },
   {
     id: 4,
@@ -63,9 +60,8 @@ const PRODUCTS = [
     categoria: "Tés e infusiones",
     precio: 2500,
     stock: 20,
-    pack: ["caja", "#d9b23b", "MANZANILLA"],
-    tinte: "#fbf5e1",
-    resumen: "Infusión relajante para cerrar el día, 25 bolsitas.",
+    foto: "manzanilla",
+    resumen: "Caja de 25 bolsitas de flor de manzanilla.",
   },
   {
     id: 5,
@@ -73,9 +69,7 @@ const PRODUCTS = [
     categoria: "Vitaminas",
     precio: 7200,
     stock: 3,
-    pack: ["frasco", "#7b5ea7", "MAGNESIO"],
-    tinte: "#f1ecf8",
-    resumen: "Apoya músculos y descanso. 90 tabletas.",
+    resumen: "Frasco de 90 tabletas.",
   },
   {
     id: 6,
@@ -83,9 +77,7 @@ const PRODUCTS = [
     categoria: "Deportistas",
     precio: 14900,
     stock: 0,
-    pack: ["bolsa", "#c2577a", "COLÁGENO"],
-    tinte: "#fbeaf0",
-    resumen: "Para piel, articulaciones y recuperación, 300 g.",
+    resumen: "Polvo sin sabor, bolsa de 300 g.",
   },
   {
     id: 7,
@@ -93,9 +85,8 @@ const PRODUCTS = [
     categoria: "Tés e infusiones",
     precio: 3200,
     stock: 15,
-    pack: ["caja", "#5f8f3e", "TÉ VERDE"],
-    tinte: "#ecf4e4",
-    resumen: "Antioxidante natural, 20 bolsitas de hoja entera.",
+    foto: "te-verde",
+    resumen: "Caja de 20 bolsitas de hoja entera.",
   },
   {
     id: 8,
@@ -103,8 +94,7 @@ const PRODUCTS = [
     categoria: "Cuidado personal",
     precio: 5800,
     stock: 12,
-    pack: ["frasco", "#8fb8c9", "COCO"],
-    tinte: "#eef6f9",
+    foto: "coco",
     resumen: "Prensado en frío, 500 ml.",
     activo: false,
   },
@@ -114,8 +104,7 @@ const PRODUCTS = [
     categoria: "Deportistas",
     precio: 18500,
     stock: 6,
-    pack: ["bolsa", "#8a6a4a", "PROTEÍNA"],
-    tinte: "#f5efe8",
+    foto: "proteina",
     resumen: "Arveja y arroz, sabor vainilla, 1 kg.",
   },
   {
@@ -124,9 +113,8 @@ const PRODUCTS = [
     categoria: "Vitaminas",
     precio: 6900,
     stock: 14,
-    pack: ["frasco", "#d79a1c", "CÚRCUMA"],
-    tinte: "#fcf3df",
-    resumen: "Antiinflamatorio natural, 60 cápsulas.",
+    foto: "curcuma",
+    resumen: "Frasco de 60 cápsulas.",
   },
   {
     id: 11,
@@ -134,9 +122,8 @@ const PRODUCTS = [
     categoria: "Cuidado personal",
     precio: 4500,
     stock: 9,
-    pack: ["tubo", "#e2a33b", "CALÉNDULA"],
-    tinte: "#fdf4e3",
-    resumen: "Calma y repara la piel sensible, 60 g.",
+    foto: "calendula",
+    resumen: "Para piel sensible, tubo de 60 g.",
   },
   {
     id: 12,
@@ -144,8 +131,7 @@ const PRODUCTS = [
     categoria: "Cuidado personal",
     precio: 5200,
     stock: 7,
-    pack: ["gotero", "#9c5a1e", "PROPÓLEO"],
-    tinte: "#f8eee4",
+    foto: "propoleo",
     resumen: "Gotas para la garganta, 30 ml.",
   },
   {
@@ -154,19 +140,17 @@ const PRODUCTS = [
     categoria: "Superalimentos",
     precio: 3900,
     stock: 25,
-    pack: ["bolsa", "#4b4f5c", "CHÍA"],
-    tinte: "#eef0f3",
+    foto: "chia",
     resumen: "Fibra y omega 3 vegetal, 400 g.",
   },
   {
     id: 14,
-    nombre: "Té de jengibre & limón",
+    nombre: "Té de jengibre y limón",
     categoria: "Tés e infusiones",
     precio: 2900,
     stock: 18,
-    pack: ["caja", "#e0b84c", "JENGIBRE"],
-    tinte: "#fcf6e2",
-    resumen: "Reconfortante y digestivo, 20 bolsitas.",
+    foto: "jengibre",
+    resumen: "Caja de 20 bolsitas.",
   },
   {
     id: 15,
@@ -174,20 +158,44 @@ const PRODUCTS = [
     categoria: "Vitaminas",
     precio: 9900,
     stock: 11,
-    pack: ["gotero", "#2f7a8c", "D3 + K2"],
-    tinte: "#e6f3f5",
-    resumen: "En gotas, para huesos fuertes, 30 ml.",
+    resumen: "En gotas, frasco de 30 ml.",
   },
 ];
 
+// Título, autoría, licencia y archivo de cada foto en Wikimedia Commons.
+const CREDITS = [
+  ["Cápsulas de omega 3", "A,Ocram", "CC BY-SA 4.0", "Lachs%C3%B6lkapseln.JPG"],
+  ["Tabletas de vitamina C", "Mx. Granger", "CC0", "Vitamin_C_supplements_1.jpg"],
+  ["Spirulina en polvo", "Music4thekids", "CC BY-SA 3.0", "Spirulina-powder-shadow.jpg"],
+  ["Manzanilla", "ianakoz", "CC BY-SA 4.0", "Loose_leaf_chamomile_tea.jpg"],
+  ["Té en hoja", "Badagnani", "CC BY-SA 3.0", "Nilgiritea.jpg"],
+  ["Aceite de coco", "Sentient Planet", "CC0", "Coconut_oil_hardened_closeup.jpg"],
+  ["Proteína en polvo", "Em87128712", "CC BY-SA 4.0", "Chocolate_Pea_Protein_Powder.jpg"],
+  ["Cúrcuma", "formulatehealth", "CC BY 2.0", "Turmeric_Powder_on_a_Spoon_-_Black_Background.jpg"],
+  ["Caléndula", "Joydeep", "CC BY-SA 3.0", "Calendula_officinalis_31122014_(2).jpg"],
+  ["Propóleo", "Epukas", "Dominio público", "Propolis_taruvaik.jpg"],
+  ["Chía", "Frank C. Müller, Frankfurt am Main", "CC BY-SA 4.0", "Chiasamen_02_(fcm).jpg"],
+  ["Jengibre", "Khlshnuramalina", "CC BY-SA 4.0", "Ginger_(Zingiber_officinale).jpg"],
+  ["Cápsulas", "Oddman47", "CC0", "Fish_Oil_Capsules.jpg"],
+];
+
+// Giro de la rueda que deja arriba un ingrediente de cada categoría.
+const WHEEL_TURN = {
+  Vitaminas: -144,
+  Superalimentos: -36,
+  "Tés e infusiones": -252,
+  "Cuidado personal": -72,
+  Deportistas: -324,
+};
+
 const DETAILS = {
-  1: "Omega 3 de aceite de pescado purificado, rico en EPA y DHA. Apoya la salud del corazón y del cerebro. Tomar una cápsula al día con las comidas.",
-  2: "Vitamina C de liberación prolongada con bioflavonoides. Ayuda a mantener las defensas y la producción de colágeno. Una tableta al día.",
+  1: "Omega 3 de aceite de pescado purificado, rico en EPA y DHA. Una cápsula al día con las comidas.",
+  2: "Vitamina C de liberación prolongada con bioflavonoides. Una tableta al día.",
   3: "Spirulina 100 % pura en polvo, fuente de proteína vegetal, hierro y clorofila. Mezclá una cucharadita en tu batido o jugo.",
 };
 
-// RN-19 y RN-20: promoción vigente hasta el último día del mes actual.
-const PROMOTIONS = [{ productoId: 2, descuento: 10, hasta: endOfMonth() }];
+// RN-19 y RN-20: promoción de ejemplo, siempre vigente.
+const PROMOTIONS = [{ productoId: 2, descuento: 10, hasta: daysFromNow(20) }];
 
 const ZONES = [
   { id: "centro", nombre: "San Isidro centro", cubierta: true },
@@ -208,7 +216,7 @@ const SEED_ORDERS = [
   {
     codigo: "N360-0038",
     correo: "ana@correo.com",
-    fecha: "2026-10-28",
+    fecha: daysFromNow(-31),
     estado: "entregado",
     entrega: "retiro",
     lineas: [
@@ -219,7 +227,7 @@ const SEED_ORDERS = [
   {
     codigo: "N360-0041",
     correo: "ana@correo.com",
-    fecha: "2026-11-18",
+    fecha: daysFromNow(-10),
     estado: "confirmado",
     entrega: "retiro",
     lineas: [{ id: 1, nombre: "Omega 3", cantidad: 1, precio: 8000 }],
@@ -278,10 +286,10 @@ const persist = () => {
 const app = document.getElementById("app");
 const apiDown = new URLSearchParams(window.location.search).get("demo") === "error";
 
-function endOfMonth() {
-  const now = new Date();
-  const last = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-  return last.toISOString().slice(0, 10);
+function daysFromNow(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
 const esc = (value) =>
@@ -322,19 +330,14 @@ function icon(name) {
   return `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 }
 
-const LABEL_Y = { frasco: 66, bolsa: 62, caja: 70, gotero: 72, tubo: 48 };
-
-function pack(product) {
-  const [shape, color, label] = product.pack;
-  const top = LABEL_Y[shape];
-  const cx = shape === "caja" ? 58 : 60;
-  const size = label.length > 8 ? 7.5 : 10;
-  return `<svg class="pack" viewBox="0 0 120 160" aria-hidden="true" style="--art:${color}">
-    <use href="#art-${shape}"/>
-    <text x="${cx}" y="${top + 24}" text-anchor="middle" font-size="6.5" font-weight="700" fill="#3a9a5b" letter-spacing="1.4">NATIVA 360</text>
-    <text x="${cx}" y="${top + 38}" text-anchor="middle" font-size="${size}" font-weight="800" fill="#163b6e">${esc(label)}</text>
-  </svg>`;
+/** Foto del producto; sin foto o si no carga, imagen genérica con el nombre de la tienda. */
+function picture(product, eager = false) {
+  return product.foto
+    ? `<img src="img/${product.foto}.webp" alt="" loading="${eager ? "eager" : "lazy"}" data-picture />`
+    : NO_PICTURE;
 }
+
+const NO_PICTURE = `<span class="no-picture">Nativa 360</span>`;
 
 function priceBlock(product, extraClass = "") {
   const now = priceOf(product);
@@ -344,15 +347,14 @@ function priceBlock(product, extraClass = "") {
 }
 
 function stockTag(product) {
-  if (product.stock === 0) return `<span class="stock stock--out">${icon("alert")} Agotado</span>`;
+  if (product.stock === 0) return `<span class="stock stock--out">Agotado</span>`;
   if (product.stock <= 3)
-    return `<span class="stock stock--low">${icon("alert")} Quedan ${product.stock} unidades</span>`;
-  return `<span class="stock stock--ok">${icon("check")} Disponible</span>`;
+    return `<span class="stock stock--low">Quedan ${product.stock} unidades</span>`;
+  return `<span class="stock stock--ok">Disponible</span>`;
 }
 
-function emptyState({ iconName, title, text, action = "", error = false }) {
+function emptyState({ title, text, action = "", error = false }) {
   return `<section class="empty ${error ? "empty--error" : ""}">
-    <span class="empty__icon">${icon(iconName)}</span>
     <h2>${title}</h2>
     <p>${text}</p>
     ${action}
@@ -428,7 +430,7 @@ function addToCart(id, qty = 1) {
   updateHeader({ bump: true });
   const capped = next < current + qty;
   toast(
-    `${icon("check")} ${capped ? `Solo hay ${product.stock} unidades disponibles` : `${esc(product.nombre)} agregado al carrito`} <a href="#/carrito">Ver carrito</a>`,
+    `${capped ? `Solo hay ${product.stock} unidades disponibles` : `${esc(product.nombre)} agregado al carrito`} <a href="#/carrito">Ver carrito</a>`,
   );
 }
 
@@ -456,24 +458,16 @@ const cartTotal = () =>
 function productTile(product) {
   const promo = activePromo(product);
   const out = product.stock === 0;
-  const flag = out
-    ? `<span class="flag flag--out">Agotado</span>`
-    : promo
-      ? `<span class="flag flag--sale">-${promo.descuento} %</span>`
-      : "";
-  return `<article class="tile">
-    <a class="tile__media" href="#/productos/${product.id}" style="--tint:${product.tinte}" tabindex="-1" aria-hidden="true">
-      <span class="flag">${esc(product.categoria)}</span>${flag}${pack(product)}
+  const flag = out ? "Agotado" : promo ? `${promo.descuento} % menos` : "";
+  return `<article class="tile ${out ? "tile--out" : ""}">
+    <a class="tile__link" href="#/productos/${product.id}">
+      <span class="tile__media">${picture(product)}${flag ? `<span class="flag">${flag}</span>` : ""}</span>
+      <span class="tile__name">${esc(product.nombre)}</span>
+      <span class="tile__desc">${esc(product.resumen)}</span>
     </a>
-    <div class="tile__body">
-      <a class="tile__name" href="#/productos/${product.id}">${esc(product.nombre)}</a>
-      <p class="tile__desc">${esc(product.resumen)}</p>
-      <div class="tile__foot">
-        ${priceBlock(product)}
-        <button class="add" type="button" data-act="add" data-id="${product.id}" ${out ? "disabled" : ""}
-          aria-label="${out ? `${esc(product.nombre)} agotado` : `Agregar ${esc(product.nombre)} al carrito`}">${icon("plus")}</button>
-      </div>
-    </div>
+    ${priceBlock(product)}
+    <button class="button button--line tile__add" type="button" data-act="add" data-id="${product.id}" ${out ? "disabled" : ""}
+      aria-label="${out ? `${esc(product.nombre)} agotado` : `Agregar ${esc(product.nombre)} al carrito`}">${out ? "Agotado" : "Agregar"}</button>
   </article>`;
 }
 
@@ -486,7 +480,6 @@ function productTile(product) {
 function catalogView(params) {
   if (apiDown) {
     return emptyState({
-      iconName: "alert",
       error: true,
       title: "No pudimos cargar los productos",
       text: "No pudimos cargar los productos. Revisá tu conexión e intentá de nuevo.",
@@ -509,7 +502,7 @@ function catalogView(params) {
   const shown = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const filtered = Boolean(search || category);
 
-  const chips = [{ name: "", label: "Todos", count: visible.length }]
+  const chips = [{ name: "", label: "Todos los productos", count: visible.length }]
     .concat(
       CATEGORIES.map((name) => ({
         name,
@@ -528,14 +521,11 @@ function catalogView(params) {
   const promo = activePromo(promoProduct);
   const strip =
     promo && !filtered
-      ? `<section class="promo-strip">
-          <div>
-            <span class="promo-strip__tag">Promoción</span>
-            <h2>-${promo.descuento} % en ${esc(promoProduct.nombre)}</h2>
-            <p>Hasta el ${longDate(promo.hasta)} o hasta agotar existencias.</p>
-          </div>
-          <a class="button" href="#/productos/${promoProduct.id}">Ver producto ${icon("next")}</a>
-        </section>`
+      ? `<a class="offer" href="#/productos/${promoProduct.id}">
+          <strong>${esc(promoProduct.nombre)} con ${promo.descuento} % de descuento</strong>
+          <span class="offer__price">${colones(priceOf(promoProduct))}</span>
+          <span>Antes ${colones(promoProduct.precio)}. Hasta el ${longDate(promo.hasta)} o hasta agotar existencias.</span>
+        </a>`
       : "";
 
   let results;
@@ -543,7 +533,6 @@ function catalogView(params) {
     results = `<div class="products">${'<div class="skel"></div>'.repeat(8)}</div>`;
   } else if (matches.length === 0) {
     results = emptyState({
-      iconName: "search",
       title: search
         ? `No encontramos productos para «<span data-search-echo></span>»`
         : `No hay productos en ${esc(category)}`,
@@ -552,7 +541,6 @@ function catalogView(params) {
     });
   } else if (shown.length === 0) {
     results = emptyState({
-      iconName: "box",
       title: "No hay más productos para mostrar",
       text: "Esta página no existe en el catálogo.",
       action: `<button class="button button--line" type="button" data-act="page" data-page="1">Volver a la primera página</button>`,
@@ -572,22 +560,20 @@ function catalogView(params) {
     ? `Resultados para «<span data-search-echo></span>»`
     : esc(category || "Todos los productos");
 
-  return `${strip}
+  return `<header class="masthead">
+      <div>
+        <h1 class="page-title">${title}</h1>
+        <p class="page-sub">${matches.length} ${matches.length === 1 ? "producto" : "productos"}</p>
+        ${filtered ? `<a class="masthead__clear" href="#/">Limpiar filtros</a>` : ""}
+      </div>
+      <div class="masthead__art"><img class="masthead__wheel" src="img/rueda.webp" alt="" style="--giro:${WHEEL_TURN[category] ?? 0}deg" data-picture /></div>
+    </header>
     <div class="catalog">
       <aside class="filters" aria-label="Categorías">
-        <p class="filters__title">Categorías</p>
+        <h2 class="filters__title">Categorías</h2>
         <div class="chips">${chips}</div>
       </aside>
-      <section>
-        <div class="results-bar">
-          <div>
-            <h1 class="page-title">${title}</h1>
-            <p class="page-sub">${matches.length} ${matches.length === 1 ? "producto" : "productos"}</p>
-          </div>
-          ${filtered ? `<a class="text-button" href="#/">${icon("close")} Limpiar filtros</a>` : ""}
-        </div>
-        ${results}
-      </section>
+      <section aria-label="Productos">${strip}${results}</section>
     </div>`;
 }
 
@@ -596,7 +582,6 @@ function productView(id) {
   const product = findProduct(id);
   if (!/^\d+$/.test(id) || !product) {
     return emptyState({
-      iconName: "search",
       title: "Producto no encontrado",
       text: "Revisá el enlace o buscá el producto en el catálogo.",
       action: `<a class="button button--main" href="#/">Ir al catálogo</a>`,
@@ -604,7 +589,6 @@ function productView(id) {
   }
   if (!isActive(product)) {
     return emptyState({
-      iconName: "box",
       title: "Este producto ya no está disponible",
       text: "Puede que lo hayamos dejado de vender. Mirá otros productos parecidos en el catálogo.",
       action: `<a class="button button--main" href="#/?categoria=${encodeURIComponent(product.categoria)}">Ver ${esc(product.categoria)}</a>`,
@@ -612,21 +596,17 @@ function productView(id) {
   }
   const out = product.stock === 0;
   const qty = Math.min(state.detailQty, Math.max(product.stock, 1));
-  const promo = activePromo(product);
 
   return `<nav class="crumbs" aria-label="Ruta">
-      <a href="#/">Tienda</a> / <a href="#/?categoria=${encodeURIComponent(product.categoria)}">${esc(product.categoria)}</a> / <span>${esc(product.nombre)}</span>
+      <a href="#/">Tienda</a> <a href="#/?categoria=${encodeURIComponent(product.categoria)}">${esc(product.categoria)}</a>
     </nav>
     <div class="detail">
-      <div class="detail__media" style="--tint:${product.tinte}">
-        ${promo ? `<span class="flag flag--sale">-${promo.descuento} %</span>` : ""}${pack(product)}
-      </div>
+      <div class="detail__media">${picture(product, true)}</div>
       <div class="detail__info">
-        <p class="detail__cat">${esc(product.categoria)}</p>
         <h1 class="page-title">${esc(product.nombre)}</h1>
         <div class="detail__price">${priceBlock(product)}</div>
         <div>${stockTag(product)}</div>
-        <p class="page-sub">${esc(DETAILS[product.id] || product.resumen)}</p>
+        ${DETAILS[product.id] ? `<p class="detail__text">${esc(DETAILS[product.id])}</p>` : ""}
         <div class="buy">
           <div class="stepper" role="group" aria-label="Cantidad">
             <button type="button" data-act="qty" data-delta="-1" aria-label="Quitar una unidad" ${qty <= 1 || out ? "disabled" : ""}>${icon("minus")}</button>
@@ -634,16 +614,28 @@ function productView(id) {
             <button type="button" data-act="qty" data-delta="1" data-max="${product.stock}" aria-label="Agregar una unidad" ${qty >= product.stock || out ? "disabled" : ""}>${icon("plus")}</button>
           </div>
           <button class="button button--main button--lg" type="button" data-act="add-detail" data-id="${product.id}" ${out ? "disabled" : ""}>
-            ${out ? "No disponible" : `${icon("cart")} Agregar al carrito`}
+            ${out ? "No disponible" : "Agregar al carrito"}
           </button>
         </div>
-        <ul class="perks">
-          <li>${icon("store")} Retiro en tienda sin costo de envío</li>
-          <li>${icon("chat")} Coordinás el pago por WhatsApp con nuestro equipo</li>
-          <li>${icon("leaf")} Productos naturales seleccionados</li>
-        </ul>
+        <dl class="facts">
+          <div><dt>Presentación</dt><dd>${esc(product.resumen)}</dd></div>
+          <div><dt>Entrega</dt><dd>Retiro en tienda sin costo, o envío a San Isidro centro, Daniel Flores y Palmares.</dd></div>
+          <div><dt>Pago</dt><dd>Se coordina por WhatsApp después de registrar el pedido.</dd></div>
+        </dl>
       </div>
-    </div>`;
+    </div>
+    ${related(product)}`;
+}
+
+/** Otros productos activos de la misma categoría. */
+function related(product) {
+  const others = PRODUCTS.filter(
+    (item) => isActive(item) && item.id !== product.id && inCategory(item, product.categoria),
+  ).slice(0, 4);
+  return others.length
+    ? `<section class="related"><h2>Más en ${esc(product.categoria)}</h2>
+        <div class="products">${others.map(productTile).join("")}</div></section>`
+    : "";
 }
 
 /* HU-05: carrito */
@@ -651,7 +643,6 @@ function cartView() {
   const lines = cartLines();
   if (lines.length === 0) {
     return emptyState({
-      iconName: "cart",
       title: "Tu carrito está vacío",
       text: "Agregá productos desde el catálogo para armar tu pedido.",
       action: `<a class="button button--main" href="#/">Ver productos</a>`,
@@ -660,7 +651,7 @@ function cartView() {
   const rows = lines
     .map(
       (line) => `<article class="line ${line.available ? "" : "line--off"}">
-        <a class="line__thumb" href="#/productos/${line.id}" style="--tint:${line.product.tinte}" aria-hidden="true" tabindex="-1">${pack(line.product)}</a>
+        <a class="line__thumb" href="#/productos/${line.id}" aria-hidden="true" tabindex="-1">${picture(line.product)}</a>
         <div>
           <a class="line__name" href="#/productos/${line.id}">${esc(line.product.nombre)}</a>
           <p class="line__unit">${colones(line.unit)} c/u</p>
@@ -676,7 +667,7 @@ function cartView() {
           }
         </div>
         <p class="line__total">${line.available ? colones(line.total) : "—"}</p>
-        <button class="remove" type="button" data-act="remove" data-id="${line.id}" aria-label="Eliminar ${esc(line.product.nombre)}">${icon("trash")}</button>
+        <button class="text-button remove" type="button" data-act="remove" data-id="${line.id}" aria-label="Eliminar ${esc(line.product.nombre)}">Eliminar</button>
       </article>`,
     )
     .join("");
@@ -691,9 +682,9 @@ function cartView() {
         <div class="summary__row"><span>Subtotal</span><span>${colones(cartTotal())}</span></div>
         <div class="summary__row"><span>Envío</span><span>Se define en el siguiente paso</span></div>
         <div class="summary__row summary__row--total"><span>Total estimado</span><span>${colones(cartTotal())}</span></div>
-        <p class="note">${icon("chat")} El total final se confirma por WhatsApp. No cobramos nada en línea.</p>
+        <p class="note">El total final se confirma por WhatsApp. No cobramos nada en línea.</p>
         <button class="button button--main button--lg button--block" type="button" data-act="to-checkout" ${available.length ? "" : "disabled"}>
-          Continuar con el pedido ${icon("next")}
+          Continuar con el pedido
         </button>
         <a class="button button--line button--block" href="#/">Seguir comprando</a>
       </aside>
@@ -745,28 +736,26 @@ function checkoutView() {
         ${zoneInfo && !zoneInfo.cubierta ? `<p class="note note--warn">${icon("alert")} No hacemos envíos a esa zona. Podés elegir retiro en tienda.</p>` : ""}
         ${field({ name: "direccion", label: "Dirección de entrega", value: values.direccion, error: errors.direccion })}
         ${field({ name: "contacto", label: "Persona que recibe", value: values.contacto, error: errors.contacto })}`
-      : `<p class="note">${icon("store")} Retirás en la tienda, 50 m este de la Municipalidad de Pérez Zeledón. Te avisamos por WhatsApp cuando esté listo.</p>`;
+      : `<p class="note">Retirás en la tienda, 50 m este de la Municipalidad de Pérez Zeledón. Te avisamos por WhatsApp cuando esté listo.</p>`;
 
-  return `<nav class="crumbs" aria-label="Ruta"><a href="#/carrito">${icon("back")} Volver al carrito</a></nav>
+  return `<nav class="crumbs" aria-label="Ruta"><a href="#/carrito">Volver al carrito</a></nav>
     <h1 class="page-title">Finalizar pedido</h1>
     <p class="page-sub">Revisá tus datos. El pago y la entrega se coordinan por WhatsApp.</p>
     <div class="split">
       <form class="panel form" data-form="checkout" novalidate>
-        <h2>1. Tus datos de contacto</h2>
+        <h2>Tus datos de contacto</h2>
         <div class="cols">
           ${field({ name: "nombre", label: "Nombre completo", value: values.nombre ?? user.nombre, error: errors.nombre, attrs: 'autocomplete="name"' })}
           ${field({ name: "telefono", label: "Teléfono", type: "tel", value: values.telefono ?? user.telefono, error: errors.telefono, hint: "8 dígitos, para coordinar por WhatsApp", attrs: 'autocomplete="tel" inputmode="numeric"' })}
         </div>
-        <h2>2. ¿Cómo lo querés recibir?</h2>
+        <h2>Cómo lo querés recibir</h2>
         <div class="options" role="radiogroup" aria-label="Tipo de entrega">
           <label class="option">
             <input type="radio" name="entrega" value="retiro" data-act="delivery" ${entrega === "retiro" ? "checked" : ""} />
-            <span class="option__icon">${icon("store")}</span>
             <span><strong>Retiro en tienda</strong><span>Sin costo de envío</span></span>
           </label>
           <label class="option">
             <input type="radio" name="entrega" value="domicilio" data-act="delivery" ${entrega === "domicilio" ? "checked" : ""} />
-            <span class="option__icon">${icon("truck")}</span>
             <span><strong>Envío a domicilio</strong><span>Costo según la zona</span></span>
           </label>
         </div>
@@ -774,7 +763,7 @@ function checkoutView() {
         ${errors.stock ? `<p class="note note--error">${icon("alert")} ${errors.stock}</p>` : ""}
         ${errors.api ? `<p class="note note--error">${icon("alert")} ${errors.api}</p>` : ""}
         <button class="button button--main button--lg button--block" type="submit" ${sending ? "disabled" : ""}>
-          ${sending ? "Registrando tu pedido…" : `${icon("check")} Registrar pedido`}
+          ${sending ? "Registrando tu pedido…" : "Registrar pedido"}
         </button>
       </form>
       <aside class="panel summary">
@@ -784,7 +773,7 @@ function checkoutView() {
         </ul>
         <div class="summary__row"><span>Envío</span><span>${shipping}</span></div>
         <div class="summary__row summary__row--total"><span>Total estimado</span><span>${colones(cartTotal())}</span></div>
-        <p class="note">${icon("chat")} Registrar el pedido no cobra nada. Después te escribimos para confirmar disponibilidad y pago.</p>
+        <p class="note">Registrar el pedido no cobra nada. Después te escribimos para confirmar disponibilidad y pago.</p>
       </aside>
     </div>`;
 }
@@ -808,7 +797,6 @@ function orderView(code) {
   const order = state.orders.find((item) => item.codigo === code);
   if (!order || !state.session || order.correo !== state.session.correo) {
     return emptyState({
-      iconName: "box",
       title: "Pedido no encontrado",
       text: "Revisá el código o ingresá con la cuenta con la que hiciste el pedido.",
       action: `<a class="button button--main" href="#/mis-pedidos">Ir a mis pedidos</a>`,
@@ -817,9 +805,8 @@ function orderView(code) {
   const total = order.lineas.reduce((sum, line) => sum + line.cantidad * line.precio, 0);
   const fresh = state.justPlaced === order.codigo;
   const header = fresh
-    ? `<span class="done__check">${icon("check")}</span>
-       <h1 class="page-title">¡Pedido registrado!</h1>
-       <p class="page-sub">Tu código de pedido es <span class="code">${order.codigo}</span></p>`
+    ? `<h1 class="page-title">Pedido registrado</h1>
+       <p class="code code--big">${order.codigo}</p>`
     : `<h1 class="page-title">Pedido <span class="code">${order.codigo}</span></h1>
        <p class="page-sub">Registrado el ${longDate(order.fecha)} · <span class="status status--${order.estado}">${STATUS_LABEL[order.estado]}</span></p>`;
 
@@ -828,14 +815,14 @@ function orderView(code) {
       ${
         fresh
           ? `<ol class="steps">
-              <li><b>1</b>Escribinos por WhatsApp con el mensaje ya armado.</li>
-              <li><b>2</b>Confirmamos disponibilidad, total y forma de pago.</li>
-              <li><b>3</b>${order.entrega === "retiro" ? "Retirás tu pedido en la tienda." : "Te lo enviamos a la dirección indicada."}</li>
+              <li>Escribinos por WhatsApp con el mensaje ya armado.</li>
+              <li>Confirmamos disponibilidad, total y forma de pago.</li>
+              <li>${order.entrega === "retiro" ? "Retirás tu pedido en la tienda." : "Te lo enviamos a la dirección indicada."}</li>
             </ol>`
           : ""
       }
-      <a class="button button--green button--lg" href="${whatsappLink(order)}" target="_blank" rel="noopener">
-        ${icon("chat")} Coordinar por WhatsApp <span class="visually-hidden">(abre en otra pestaña)</span>
+      <a class="button button--main button--lg" href="${whatsappLink(order)}" target="_blank" rel="noopener">
+        Coordinar por WhatsApp <span class="visually-hidden">(abre en otra pestaña)</span>
       </a>
       <section class="panel order-card">
         <ul class="mini-lines">
@@ -844,7 +831,7 @@ function orderView(code) {
         <div class="summary__row summary__row--total"><span>Total estimado</span><span>${colones(total)}</span></div>
         <p class="page-sub">${order.entrega === "retiro" ? "Retiro en tienda" : `Envío a domicilio · ${esc(order.direccion)}`}</p>
       </section>
-      <a class="text-button" href="#/mis-pedidos">${icon("back")} Ver todos mis pedidos</a>
+      <a class="text-button" href="#/mis-pedidos">Ver todos mis pedidos</a>
     </div>`;
 }
 
@@ -855,13 +842,12 @@ function ordersView() {
     .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.codigo.localeCompare(a.codigo));
   const header = `<div class="results-bar">
       <div><h1 class="page-title">Mis pedidos</h1><p class="page-sub">${esc(state.session.nombre)} · ${esc(state.session.correo)}</p></div>
-      <button class="button button--line" type="button" data-act="logout">${icon("logout")} Cerrar sesión</button>
+      <button class="button button--line" type="button" data-act="logout">Cerrar sesión</button>
     </div>`;
   if (mine.length === 0) {
     return (
       header +
       emptyState({
-        iconName: "box",
         title: "Todavía no tenés pedidos",
         text: "Cuando registres tu primer pedido lo vas a ver acá con su estado.",
         action: `<a class="button button--main" href="#/">Ver productos</a>`,
@@ -876,21 +862,26 @@ function ordersView() {
         <span><strong>${order.codigo}</strong><small>${longDate(order.fecha)} · ${items} ${items === 1 ? "producto" : "productos"}</small></span>
         <span class="status status--${order.estado}">${STATUS_LABEL[order.estado]}</span>
         <strong>${colones(total)}</strong>
-        ${icon("next")}
       </a>`;
     })
     .join("")}</div>`;
 }
 
-function authLayout(title, text, form) {
-  const art = [findProduct(3), findProduct(1), findProduct(4)].map(pack).join("");
+/* Créditos de las fotos provisionales (licencias de Wikimedia Commons) */
+function creditsView() {
+  const rows = CREDITS.map(
+    ([title, author, license, file]) =>
+      `<li><a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${title}</a><span>${author}</span><span>${license}</span></li>`,
+  ).join("");
+  return `<h1 class="page-title">Créditos de las fotos</h1>
+    <p class="page-sub">Fotos provisionales de Wikimedia Commons, recortadas y reducidas. La rueda se armó con ellas y se comparte con licencia CC BY-SA 4.0. Se reemplazan por las de la tienda.</p>
+    <ul class="credits">${rows}</ul>`;
+}
+
+function authLayout(text, form) {
   return `<div class="auth">
-    <div class="auth__side">
-      <div class="auth__art">${art}</div>
-      <h2>${title}</h2>
-      <p>${text}</p>
-    </div>
-    <div class="auth__form">${form}</div>
+    <div class="auth__form">${form}<p class="auth__note">${text}</p></div>
+    <div class="auth__photo"><img src="img/rueda.webp" alt="" data-picture /></div>
   </div>`;
 }
 
@@ -898,8 +889,7 @@ function authLayout(title, text, form) {
 function loginView(params, errors = {}, values = {}) {
   const back = backFrom(params);
   return authLayout(
-    "Tu bienestar, a un clic.",
-    "Ingresá para registrar pedidos y seguir su estado.",
+    "Con tu cuenta registrás pedidos y seguís su estado.",
     `<form class="form" data-form="login" data-back="${esc(back)}" novalidate>
       <div><h1 class="page-title">Ingresar</h1><p class="page-sub">¿No tenés cuenta? <a href="#/registro${back ? `?volver=${back}` : ""}">Creá una</a></p></div>
       ${errors.general ? `<p class="note note--error">${icon("alert")} ${errors.general}</p>` : ""}
@@ -915,7 +905,6 @@ function loginView(params, errors = {}, values = {}) {
 function registerView(params, errors = {}, values = {}) {
   const back = backFrom(params);
   return authLayout(
-    "Creá tu cuenta en Nativa 360.",
     "Con tu cuenta registrás pedidos en línea y los retirás en la tienda.",
     `<form class="form" data-form="register" data-back="${esc(back)}" novalidate>
       <div><h1 class="page-title">Crear cuenta</h1><p class="page-sub">¿Ya tenés cuenta? <a href="#/ingresar${back ? `?volver=${back}` : ""}">Ingresá</a></p></div>
@@ -1007,9 +996,9 @@ function render() {
     view = ordersView();
   } else if (section === "ingresar") view = loginView(params);
   else if (section === "registro") view = registerView(params);
+  else if (section === "creditos") view = creditsView();
   else
     view = emptyState({
-      iconName: "search",
       title: "Página no encontrada",
       text: "La dirección no existe en la tienda.",
       action: `<a class="button button--main" href="#/">Ir al catálogo</a>`,
@@ -1186,6 +1175,14 @@ document.querySelector("[data-search-form]").addEventListener("submit", (event) 
   if (category) next.set("categoria", category);
   go(`#/${next.toString() ? `?${next}` : ""}`);
 });
+
+document.addEventListener(
+  "error",
+  (event) => {
+    if (event.target.matches?.("[data-picture]")) event.target.outerHTML = NO_PICTURE;
+  },
+  true,
+);
 
 window.addEventListener("hashchange", render);
 updateHeader();

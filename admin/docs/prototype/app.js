@@ -16,15 +16,15 @@
 */
 
 const MODULES = [
-  { id: "inicio", label: "Inicio", icon: "home", path: "#/" },
-  { id: "pedidos", label: "Pedidos", icon: "orders", path: "#/pedidos" },
-  { id: "productos", label: "Productos", icon: "box", path: "#/productos" },
-  { id: "categorias", label: "Categorías", icon: "tag", path: "#/categorias" },
-  { id: "inventario", label: "Inventario", icon: "stack", path: "#/inventario" },
-  { id: "clientes", label: "Clientes", icon: "users", path: "#/clientes" },
-  { id: "contenido", label: "Contenido", icon: "megaphone", path: "#/contenido/negocio" },
-  { id: "visitas", label: "Visitas del doctor", icon: "steth", path: "#/visitas" },
-  { id: "usuarios", label: "Usuarios", icon: "shield", path: "#/usuarios" },
+  { id: "inicio", label: "Inicio", path: "#/" },
+  { id: "pedidos", label: "Pedidos", path: "#/pedidos" },
+  { id: "productos", label: "Productos", path: "#/productos" },
+  { id: "categorias", label: "Categorías", path: "#/categorias" },
+  { id: "inventario", label: "Inventario", path: "#/inventario" },
+  { id: "clientes", label: "Clientes", path: "#/clientes" },
+  { id: "contenido", label: "Contenido", path: "#/contenido/negocio" },
+  { id: "visitas", label: "Visitas del doctor", path: "#/visitas" },
+  { id: "usuarios", label: "Usuarios", path: "#/usuarios" },
 ];
 
 // RN-15, RN-23, RN-27 y RN-28: qué puede hacer cada rol.
@@ -73,167 +73,39 @@ const VISIT_STATUS = {
 
 /* ---------- Datos de ejemplo ---------- */
 
+/** Fecha relativa a hoy, para que los datos de ejemplo nunca se vean vencidos. */
+function day(offset) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
 function seed() {
   const products = [
-    [
-      1,
-      "VIT-001",
-      "Omega 3",
-      "Vitaminas",
-      8000,
-      10,
-      ["frasco", "#2b5c9e", "OMEGA 3"],
-      "#eaf2fb",
-      true,
-    ],
-    [
-      2,
-      "VIT-002",
-      "Vitamina C 1000 mg",
-      "Vitaminas",
-      6500,
-      24,
-      ["frasco", "#e98a2c", "VIT C"],
-      "#fdf1e4",
-      true,
-    ],
-    [
-      3,
-      "SUP-001",
-      "Spirulina en polvo",
-      "Superalimentos",
-      9500,
-      8,
-      ["bolsa", "#3a9a5b", "SPIRULINA"],
-      "#e4f4ea",
-      true,
-    ],
-    [
-      4,
-      "TE-001",
-      "Té de manzanilla",
-      "Tés e infusiones",
-      2500,
-      20,
-      ["caja", "#d9b23b", "MANZANILLA"],
-      "#fbf5e1",
-      true,
-    ],
-    [
-      5,
-      "VIT-003",
-      "Magnesio + Zinc",
-      "Vitaminas",
-      7200,
-      3,
-      ["frasco", "#7b5ea7", "MAGNESIO"],
-      "#f1ecf8",
-      false,
-    ],
-    [
-      6,
-      "DEP-001",
-      "Colágeno hidrolizado",
-      "Deportistas",
-      14900,
-      0,
-      ["bolsa", "#c2577a", "COLÁGENO"],
-      "#fbeaf0",
-      false,
-    ],
-    [
-      7,
-      "TE-002",
-      "Té verde orgánico",
-      "Tés e infusiones",
-      3200,
-      15,
-      ["caja", "#5f8f3e", "TÉ VERDE"],
-      "#ecf4e4",
-      false,
-    ],
-    [
-      8,
-      "CUI-001",
-      "Aceite de coco",
-      "Cuidado personal",
-      5800,
-      12,
-      ["frasco", "#8fb8c9", "COCO"],
-      "#eef6f9",
-      false,
-      "inactivo",
-    ],
-    [
-      9,
-      "DEP-002",
-      "Proteína vegetal",
-      "Deportistas",
-      18500,
-      6,
-      ["bolsa", "#8a6a4a", "PROTEÍNA"],
-      "#f5efe8",
-      false,
-    ],
-    [
-      10,
-      "VIT-004",
-      "Cúrcuma con pimienta",
-      "Vitaminas",
-      6900,
-      2,
-      ["frasco", "#d79a1c", "CÚRCUMA"],
-      "#fcf3df",
-      false,
-    ],
-    [
-      11,
-      "CUI-002",
-      "Crema de caléndula",
-      "Cuidado personal",
-      4500,
-      9,
-      ["tubo", "#e2a33b", "CALÉNDULA"],
-      "#fdf4e3",
-      false,
-    ],
-    [
-      12,
-      "CUI-003",
-      "Extracto de propóleo",
-      "Cuidado personal",
-      5200,
-      7,
-      ["gotero", "#9c5a1e", "PROPÓLEO"],
-      "#f8eee4",
-      false,
-    ],
-  ].map(
-    ([
-      id,
-      codigo,
-      nombre,
-      categoria,
-      precio,
-      stock,
-      pack,
-      tinte,
-      destacado,
-      estado = "activo",
-    ]) => ({
-      id,
-      codigo,
-      nombre,
-      categoria,
-      precio,
-      stock,
-      pack,
-      tinte,
-      destacado,
-      estado,
-      descripcion: `${nombre} de calidad seleccionada por Nativa 360.`,
-    }),
-  );
+    [1, "VIT-001", "Omega 3", "Vitaminas", 8000, 10, "omega", true],
+    [2, "VIT-002", "Vitamina C 1000 mg", "Vitaminas", 6500, 24, "vitamina-c", true],
+    [3, "SUP-001", "Spirulina en polvo", "Superalimentos", 9500, 8, "espirulina", true],
+    [4, "TE-001", "Té de manzanilla", "Tés e infusiones", 2500, 20, "manzanilla", true],
+    [5, "VIT-003", "Magnesio + Zinc", "Vitaminas", 7200, 3, "", false],
+    [6, "DEP-001", "Colágeno hidrolizado", "Deportistas", 14900, 0, "", false],
+    [7, "TE-002", "Té verde orgánico", "Tés e infusiones", 3200, 15, "te-verde", false],
+    [8, "CUI-001", "Aceite de coco", "Cuidado personal", 5800, 12, "coco", false, "inactivo"],
+    [9, "DEP-002", "Proteína vegetal", "Deportistas", 18500, 6, "proteina", false],
+    [10, "VIT-004", "Cúrcuma con pimienta", "Vitaminas", 6900, 2, "curcuma", false],
+    [11, "CUI-002", "Crema de caléndula", "Cuidado personal", 4500, 9, "calendula", false],
+    [12, "CUI-003", "Extracto de propóleo", "Cuidado personal", 5200, 7, "propoleo", false],
+  ].map(([id, codigo, nombre, categoria, precio, stock, foto, destacado, estado = "activo"]) => ({
+    id,
+    codigo,
+    nombre,
+    categoria,
+    precio,
+    stock,
+    foto,
+    destacado,
+    estado,
+    descripcion: `${nombre} de calidad seleccionada por Nativa 360.`,
+  }));
 
   const customers = [
     {
@@ -283,91 +155,91 @@ function seed() {
     {
       codigo: "N360-0043",
       clienteId: 2,
-      fecha: "2026-11-26",
+      fecha: day(-2),
       estado: "pendiente",
       entrega: "retiro",
       lineas: [line(3, 1), line(4, 2)],
-      historial: [step("pendiente", "2026-11-26", "Cliente (tienda en línea)")],
+      historial: [step("pendiente", day(-2), "Cliente (tienda en línea)")],
     },
     {
       codigo: "N360-0042",
       clienteId: 1,
-      fecha: "2026-11-25",
+      fecha: day(-3),
       estado: "en_revision",
       entrega: "retiro",
       lineas: [line(1, 2), line(4, 2)],
       historial: [
-        step("pendiente", "2026-11-25", "Cliente (tienda en línea)"),
-        step("en_revision", "2026-11-25", "María Solís", "Coordinando por WhatsApp"),
+        step("pendiente", day(-3), "Cliente (tienda en línea)"),
+        step("en_revision", day(-3), "María Solís", "Coordinando por WhatsApp"),
       ],
     },
     {
       codigo: "N360-0041",
       clienteId: 1,
-      fecha: "2026-11-18",
+      fecha: day(-10),
       estado: "confirmado",
       entrega: "retiro",
       lineas: [line(1, 1)],
       pago: { monto: 8000, referencia: "SINPE 55102" },
       historial: [
-        step("pendiente", "2026-11-18", "Cliente (tienda en línea)"),
-        step("confirmado", "2026-11-18", "María Solís", "Pago verificado · SINPE 55102"),
+        step("pendiente", day(-10), "Cliente (tienda en línea)"),
+        step("confirmado", day(-10), "María Solís", "Pago verificado · SINPE 55102"),
       ],
     },
     {
       codigo: "N360-0040",
       clienteId: 3,
-      fecha: "2026-11-15",
+      fecha: day(-13),
       estado: "preparado",
       entrega: "domicilio",
       direccion: "Palmares, 200 m norte de la plaza",
       lineas: [line(9, 1), line(2, 2)],
       pago: { monto: 31500, referencia: "SINPE 44871" },
       historial: [
-        step("pendiente", "2026-11-15", "Cliente (tienda en línea)"),
-        step("confirmado", "2026-11-15", "Laura Campos", "Pago verificado"),
-        step("preparado", "2026-11-16", "María Solís"),
+        step("pendiente", day(-13), "Cliente (tienda en línea)"),
+        step("confirmado", day(-13), "Laura Campos", "Pago verificado"),
+        step("preparado", day(-12), "María Solís"),
       ],
     },
     {
       codigo: "N360-0039",
       clienteId: 4,
-      fecha: "2026-11-08",
+      fecha: day(-20),
       estado: "entregado",
       entrega: "retiro",
       lineas: [line(12, 1), line(11, 1)],
       pago: { monto: 9700, referencia: "Efectivo en tienda" },
       historial: [
-        step("pendiente", "2026-11-08", "Cliente (tienda en línea)"),
-        step("confirmado", "2026-11-08", "María Solís"),
-        step("preparado", "2026-11-08", "María Solís"),
-        step("entregado", "2026-11-09", "María Solís"),
+        step("pendiente", day(-20), "Cliente (tienda en línea)"),
+        step("confirmado", day(-20), "María Solís"),
+        step("preparado", day(-20), "María Solís"),
+        step("entregado", day(-19), "María Solís"),
       ],
     },
     {
       codigo: "N360-0038",
       clienteId: 1,
-      fecha: "2026-10-28",
+      fecha: day(-31),
       estado: "entregado",
       entrega: "retiro",
       lineas: [line(4, 2), line(7, 1)],
       pago: { monto: 8200, referencia: "SINPE 39120" },
       historial: [
-        step("pendiente", "2026-10-28", "Cliente (tienda en línea)"),
-        step("entregado", "2026-10-29", "María Solís"),
+        step("pendiente", day(-31), "Cliente (tienda en línea)"),
+        step("entregado", day(-30), "María Solís"),
       ],
     },
     {
       codigo: "N360-0037",
       clienteId: 5,
-      fecha: "2026-10-22",
+      fecha: day(-37),
       estado: "cancelado",
       entrega: "domicilio",
       direccion: "Rivas",
       lineas: [line(6, 1)],
       historial: [
-        step("pendiente", "2026-10-22", "Cliente (tienda en línea)"),
-        step("cancelado", "2026-10-22", "Laura Campos", "Zona sin cobertura de envío"),
+        step("pendiente", day(-37), "Cliente (tienda en línea)"),
+        step("cancelado", day(-37), "Laura Campos", "Zona sin cobertura de envío"),
       ],
     },
   ];
@@ -393,7 +265,7 @@ function seed() {
         cantidad: 24,
         motivo: "Pedido al proveedor",
         usuario: "María Solís",
-        fecha: "2026-11-20",
+        fecha: day(-8),
       },
       {
         productoId: 6,
@@ -401,7 +273,7 @@ function seed() {
         cantidad: 2,
         motivo: "Producto vencido",
         usuario: "Laura Campos",
-        fecha: "2026-11-19",
+        fecha: day(-9),
       },
       {
         productoId: 10,
@@ -409,7 +281,7 @@ function seed() {
         cantidad: 2,
         motivo: "Conteo físico",
         usuario: "María Solís",
-        fecha: "2026-11-17",
+        fecha: day(-11),
       },
     ],
     business: {
@@ -427,8 +299,8 @@ function seed() {
         titulo: "10 % en Vitamina C",
         productoId: 2,
         descuento: 10,
-        inicio: "2026-11-01",
-        fin: "2026-11-30",
+        inicio: day(-10),
+        fin: day(20),
         estado: "activo",
       },
     ],
@@ -436,7 +308,7 @@ function seed() {
       {
         id: 1,
         nombre: "Charla de alimentación consciente",
-        fecha: "2026-12-05",
+        fecha: day(6),
         inicio: "17:00",
         fin: "18:30",
         presencial: true,
@@ -446,7 +318,7 @@ function seed() {
       {
         id: 2,
         nombre: "Feria de productos orgánicos",
-        fecha: "2026-12-14",
+        fecha: day(15),
         inicio: "09:00",
         fin: "14:00",
         presencial: true,
@@ -460,8 +332,8 @@ function seed() {
         titulo: "Receta de batido verde",
         tipo: "video",
         enlace: "https://www.instagram.com/",
-        inicio: "2026-11-01",
-        fin: "2026-11-30",
+        inicio: day(-10),
+        fin: day(20),
         estado: "activo",
       },
     ],
@@ -470,7 +342,7 @@ function seed() {
         id: 1,
         doctor: "Dr. Luis Vargas",
         especialidad: "Medicina natural",
-        fecha: "2026-12-12",
+        fecha: day(11),
         inicio: "09:00",
         fin: "12:00",
         estado: "confirmada",
@@ -479,7 +351,7 @@ function seed() {
         id: 2,
         doctor: "Dra. Carolina Mora",
         especialidad: "Nutrición",
-        fecha: "2026-12-19",
+        fecha: day(18),
         inicio: "13:00",
         fin: "16:00",
         estado: "pendiente_confirmar",
@@ -524,7 +396,7 @@ function seed() {
 
 /* ---------- Estado y guardado ---------- */
 
-const STORE_KEY = "n360-panel-v2";
+const STORE_KEY = "n360-panel-v3";
 
 function load() {
   try {
@@ -579,15 +451,29 @@ const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}
 
 const badge = (key, label) => `<span class="badge badge--${key}">${esc(label)}</span>`;
 
-function art(product) {
-  const [shape, color, label] = product.pack;
-  const top = { frasco: 66, bolsa: 62, caja: 70, gotero: 72, tubo: 48 }[shape];
-  return `<svg viewBox="0 0 120 160" aria-hidden="true" style="--art:${color}"><use href="#art-${shape}"/>
-    <text x="60" y="${top + 34}" text-anchor="middle" font-size="${label.length > 8 ? 8 : 11}" font-weight="800" fill="#163b6e">${esc(label)}</text></svg>`;
-}
+const NO_PICTURE = `<span class="thumb" aria-hidden="true">360</span>`;
 
-const thumb = (product) =>
-  `<span class="thumb" style="--tint:${product.tinte}">${art(product)}</span>`;
+// Fotos disponibles: lo guardado en el navegador nunca se usa tal cual como ruta.
+const PHOTOS = [
+  "omega",
+  "vitamina-c",
+  "espirulina",
+  "manzanilla",
+  "te-verde",
+  "coco",
+  "proteina",
+  "curcuma",
+  "calendula",
+  "propoleo",
+];
+
+/** Foto del producto o, si no tiene, la imagen genérica con el nombre de la tienda. */
+function thumb(product) {
+  const name = PHOTOS.find((photo) => photo === product.foto);
+  return name
+    ? `<img class="thumb" src="../../../e-com/docs/prototype/img/${name}.webp" alt="" loading="lazy" data-picture />`
+    : NO_PICTURE;
+}
 
 const me = () => db.users.find((user) => user.id === sessionId);
 const role = () => ROLES[me()?.rol];
@@ -604,7 +490,7 @@ const isPaid = (order) => ["confirmado", "preparado", "entregado"].includes(orde
 let toastTimer;
 function toast(message) {
   const box = $("[data-toast]");
-  box.innerHTML = `${icon("check")} ${esc(message)}`;
+  box.innerHTML = `${esc(message)}`;
   box.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
@@ -1201,52 +1087,55 @@ function changeStatus(order, status, note = "") {
 
 function homeView() {
   const pending = db.orders.filter((order) => ["pendiente", "en_revision"].includes(order.estado));
-  const month = today().slice(0, 7);
+  const since = day(-30);
   const sales = db.orders
-    .filter((order) => isPaid(order) && order.fecha.startsWith(month))
+    .filter((order) => isPaid(order) && order.fecha >= since)
     .reduce((sum, order) => sum + totalOf(order), 0);
   const low = db.products.filter((product) => product.estado === "activo" && product.stock <= 3);
   const visit = db.visits
     .filter((item) => item.estado === "confirmada" && item.fecha >= today())
     .sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-  const first = me().nombre.split(" ")[0];
+  const shortcuts = [
+    can("crear_producto") ? ["#/productos/nuevo", "Nuevo producto"] : null,
+    canSee("inventario") ? ["#/inventario", "Registrar movimiento"] : null,
+    canSee("contenido") ? ["#/contenido/promociones", "Crear promoción"] : null,
+    canSee("visitas") ? ["#/visitas", "Programar visita"] : null,
+  ].filter(Boolean);
 
-  return `${head(`Hola, ${esc(first)} 👋`, `Esto es lo que pasa hoy en Nativa 360 · ${dmy(today())}`)}
-    <div class="kpis">
-      <a class="kpi kpi--amber" href="#/pedidos"><span class="kpi__icon">${icon("orders")}</span><div><p class="kpi__label">Pedidos por atender</p><p class="kpi__value">${pending.length}</p></div></a>
-      <div class="kpi kpi--green"><span class="kpi__icon">${icon("trend")}</span><div><p class="kpi__label">Ventas confirmadas del mes</p><p class="kpi__value">${money(sales)}</p></div></div>
-      <a class="kpi kpi--red" href="${canSee("inventario") ? "#/inventario" : "#/"}"><span class="kpi__icon">${icon("stack")}</span><div><p class="kpi__label">Productos con stock bajo</p><p class="kpi__value">${low.length}</p></div></a>
-      <div class="kpi"><span class="kpi__icon">${icon("steth")}</span><div><p class="kpi__label">Próxima visita del doctor</p><p class="kpi__value" style="font-size:1.1rem">${visit ? `${dmy(visit.fecha)}` : "Sin visitas"}</p>${visit ? `<p class="kpi__label">${esc(visit.doctor)}</p>` : ""}</div></div>
-    </div>
-    <div class="grid-2">
-      <section class="card"><h2 class="card__title">Pedidos por atender <a class="btn btn--ghost btn--sm" href="#/pedidos">Ver todos</a></h2>
+  return `${head(`Hola, ${esc(me().nombre.split(" ")[0])}`, `Resumen del ${dmy(today())}`)}
+    <div class="home">
+      <section class="block"><div class="block__head"><h2><b>${pending.length}</b> pedidos por atender</h2><a href="#/pedidos">Ver todos</a></div>
         ${
           pending.length
-            ? `<ul class="list">${pending
+            ? `<ul class="queue">${pending
                 .map(
-                  (order) => `<li><a class="list__item" href="#/pedidos/${order.codigo}">
-          <span><strong>${order.codigo}</strong><small>${esc(customerOf(order).nombre)} · ${dmy(order.fecha)}</small></span>
-          <span class="list__end">${badge(order.estado, STATUS[order.estado])}<small>${money(totalOf(order))}</small></span></a></li>`,
+                  (order) => `<li><a href="#/pedidos/${order.codigo}">
+          <span><strong>${esc(customerOf(order).nombre)}</strong><small>${order.codigo}, ${dmy(order.fecha)}</small></span>
+          ${badge(order.estado, STATUS[order.estado])}<span class="num">${money(totalOf(order))}</span></a></li>`,
                 )
                 .join("")}</ul>`
-            : empty("check", "Todo al día", "No hay pedidos pendientes.")
+            : empty("check", "No hay pedidos pendientes", "Los nuevos aparecen acá.")
         }
       </section>
-      <section class="card"><h2 class="card__title">Stock bajo ${canSee("inventario") ? `<a class="btn btn--ghost btn--sm" href="#/inventario">Inventario</a>` : ""}</h2>
+      <section class="block"><div class="block__head"><h2><b>${low.length}</b> con stock bajo</h2>${canSee("inventario") ? `<a href="#/inventario">Inventario</a>` : ""}</div>
         ${
           low.length
-            ? `<ul class="list">${low
+            ? `<ul class="queue queue--stock">${low
                 .map(
-                  (
-                    product,
-                  ) => `<li class="list__item">${thumb(product)}<span><strong>${esc(product.nombre)}</strong><small>${esc(product.codigo)}</small></span>
-          <span class="list__end">${product.stock === 0 ? badge("agotado", "Agotado") : badge("bajo", `${product.stock} unidades`)}</span></li>`,
+                  (product) =>
+                    `<li>${thumb(product)}<span><strong>${esc(product.nombre)}</strong><small>${esc(product.codigo)}</small></span>
+          ${product.stock === 0 ? badge("agotado", "Agotado") : badge("bajo", `${product.stock} unidades`)}</li>`,
                 )
                 .join("")}</ul>`
-            : empty("check", "Sin alertas", "Todos los productos tienen existencias.")
+            : empty("check", "Todo tiene existencias", "Avisamos cuando queden 3 o menos.")
         }
       </section>
-    </div>`;
+    </div>
+    <dl class="figures">
+      <div><dt>Ventas confirmadas, últimos 30 días</dt><dd>${money(sales)}</dd></div>
+      <div><dt>Próxima visita del doctor</dt><dd>${visit ? `${dmy(visit.fecha)}, ${esc(visit.doctor)}` : "Sin visitas confirmadas"}</dd></div>
+    </dl>
+    ${shortcuts.length ? `<nav class="shortcuts" aria-label="Atajos">${shortcuts.map(([href, label]) => `<a class="btn btn--ghost" href="${href}">${label}</a>`).join("")}</nav>` : ""}`;
 }
 
 /* HU-10 y HU-12: lista e historial de pedidos */
@@ -1272,21 +1161,21 @@ function ordersView() {
   return `${head("Pedidos", "Seguimiento de los pedidos registrados en la tienda en línea.")}
     <div class="toolbar">
       <div class="search">${icon("search")}<input type="search" placeholder="Buscar por código o cliente" value="${esc(ui.orderSearch)}" data-input="orderSearch" aria-label="Buscar pedidos" /></div>
-      <label class="fld" style="grid-auto-flow:column;align-items:center">Desde <input type="date" value="${ui.from}" data-input="from" /></label>
-      <label class="fld" style="grid-auto-flow:column;align-items:center">Hasta <input type="date" value="${ui.to}" data-input="to" /></label>
+      <label class="fld fld--date">Desde <input type="date" value="${ui.from}" data-input="from" /></label>
+      <label class="fld fld--date">Hasta <input type="date" value="${ui.to}" data-input="to" /></label>
     </div>
     <div class="toolbar"><div class="pills" role="group" aria-label="Filtrar por estado">${pills}</div></div>
-    ${badRange ? `<p class="notice notice--error" style="margin-bottom:14px">${icon("alert")} La fecha final debe ser posterior a la inicial</p>` : ""}
+    ${badRange ? `<p class="notice notice--error">${icon("alert")} La fecha final debe ser posterior a la inicial</p>` : ""}
     <div class="table-wrap">${
       rows.length
-        ? `<table><thead><tr><th>Pedido</th><th>Cliente</th><th class="hide-sm">Fecha</th><th class="hide-sm">Entrega</th><th>Estado</th><th class="num">Total</th></tr></thead><tbody>
+        ? `<table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Entrega</th><th>Estado</th><th class="num">Total</th></tr></thead><tbody>
           ${rows
             .map(
               (
                 order,
               ) => `<tr data-href="#/pedidos/${order.codigo}"><td><a href="#/pedidos/${order.codigo}"><strong>${order.codigo}</strong></a></td>
-            <td>${esc(customerOf(order).nombre)}</td><td class="hide-sm">${dmy(order.fecha)}</td>
-            <td class="hide-sm">${order.entrega === "retiro" ? "Retiro" : "Domicilio"}</td>
+            <td>${esc(customerOf(order).nombre)}</td><td>${dmy(order.fecha)}</td>
+            <td>${order.entrega === "retiro" ? "Retiro" : "Domicilio"}</td>
             <td>${badge(order.estado, STATUS[order.estado])}</td><td class="num"><strong>${money(totalOf(order))}</strong></td></tr>`,
             )
             .join("")}
@@ -1316,12 +1205,12 @@ function orderDetailView(code) {
   const actions = [];
   if (can("estado") && next.length)
     actions.push(
-      `<button class="btn btn--primary" type="button" data-do="modal" data-modal="estado">${icon("next")} Cambiar estado</button>`,
+      `<button class="btn btn--primary" type="button" data-do="modal" data-modal="estado">Cambiar estado</button>`,
     );
   if (order.estado === "en_revision") {
     actions.push(
       can("pago")
-        ? `<button class="btn btn--green" type="button" data-do="modal" data-modal="pago">${icon("money")} Confirmar pago</button>`
+        ? `<button class="btn btn--green" type="button" data-do="modal" data-modal="pago">Confirmar pago</button>`
         : `<p class="notice notice--info">${icon("alert")} Un usuario con permiso tiene que confirmar el pago.</p>`,
     );
   }
@@ -1331,12 +1220,12 @@ function orderDetailView(code) {
     );
   if (can("descuento") && ["pendiente", "en_revision"].includes(order.estado)) {
     actions.push(
-      `<button class="btn btn--ghost" type="button" data-do="modal" data-modal="descuento">${icon("percent")} Aplicar descuento</button>`,
+      `<button class="btn btn--ghost" type="button" data-do="modal" data-modal="descuento">Aplicar descuento</button>`,
     );
   }
   if (can("cancelar") && !closed)
     actions.push(
-      `<button class="btn btn--danger" type="button" data-do="modal" data-modal="cancelar">${icon("ban")} Cancelar pedido</button>`,
+      `<button class="btn btn--danger" type="button" data-do="modal" data-modal="cancelar">Cancelar pedido</button>`,
     );
   if (closed)
     actions.push(
@@ -1376,7 +1265,7 @@ function orderDetailView(code) {
             <div><dt>Entrega</dt><dd>${order.entrega === "retiro" ? "Retiro en tienda" : `Envío a domicilio · ${esc(order.direccion)}`}</dd></div>
             ${order.pago ? `<div><dt>Pago verificado</dt><dd>${money(order.pago.monto)} · ${esc(order.pago.referencia)}</dd></div>` : ""}
           </dl>
-          <a class="btn btn--green" style="margin-top:16px" href="https://wa.me/506${customer.telefono}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn--green" href="https://wa.me/506${customer.telefono}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </section>
       </div>
     </div>`;
@@ -1389,17 +1278,17 @@ function productsView() {
     (product) =>
       !term || fold(`${product.codigo} ${product.nombre} ${product.categoria}`).includes(term),
   );
-  return `${head("Productos", "Lo que se muestra en la tienda en línea.", can("crear_producto") ? `<a class="btn btn--primary" href="#/productos/nuevo">${icon("plus")} Nuevo producto</a>` : "")}
+  return `${head("Productos", "Lo que se muestra en la tienda en línea.", can("crear_producto") ? `<a class="btn btn--primary" href="#/productos/nuevo">Nuevo producto</a>` : "")}
     <div class="toolbar"><div class="search">${icon("search")}<input type="search" placeholder="Buscar por código, nombre o categoría" value="${esc(ui.productSearch)}" data-input="productSearch" aria-label="Buscar productos" /></div></div>
     <div class="table-wrap">${
       rows.length
-        ? `<table><thead><tr><th>Producto</th><th class="hide-sm">Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th>Estado</th></tr></thead><tbody>
+        ? `<table><thead><tr><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th>Estado</th></tr></thead><tbody>
       ${rows
         .map(
           (
             product,
           ) => `<tr data-href="#/productos/${product.id}"><td><div class="cell-main">${thumb(product)}<span><a href="#/productos/${product.id}"><strong>${esc(product.nombre)}</strong></a><small>${esc(product.codigo)}${product.destacado ? " · Destacado" : ""}</small></span></div></td>
-        <td class="hide-sm">${esc(product.categoria)}</td><td class="num">${money(product.precio)}</td>
+        <td>${esc(product.categoria)}</td><td class="num">${money(product.precio)}</td>
         <td class="num">${product.stock === 0 ? badge("agotado", "0") : product.stock <= 3 ? badge("bajo", product.stock) : product.stock}</td>
         <td>${badge(product.estado, product.estado === "activo" ? "Activo" : "Inactivo")}</td></tr>`,
         )
@@ -1454,14 +1343,14 @@ function productFormView(id) {
               <p class="fld__hint">JPG, PNG o WebP, máximo 5 MB.</p>${e.imagen ? `<p class="fld__err">${icon("alert")} ${e.imagen}</p>` : ""}</div></div></div>
           <label class="check wide"><input type="checkbox" name="destacado" ${(draft.values.destacado ?? product?.destacado) ? "checked" : ""} /> Mostrar en «Productos destacados» de la landing</label>
         </div>
-        <div class="btn-row"><button class="btn btn--primary" type="submit">${icon("check")} Guardar</button><a class="btn btn--ghost" href="#/productos">Cancelar</a></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Guardar</button><a class="btn btn--ghost" href="#/productos">Cancelar</a></div>
       </form>
       ${
         isNew
           ? ""
           : `<section class="card"><h2 class="card__title">Estado en la tienda</h2>
-        <p class="muted" style="margin-bottom:14px">${product.estado === "activo" ? "El producto aparece en el catálogo. Si lo deshabilitás, deja de mostrarse pero sigue en los pedidos que ya lo incluyen." : "El producto está oculto en el catálogo."}</p>
-        ${can("crear_producto") ? `<button class="btn ${product.estado === "activo" ? "btn--danger" : "btn--green"}" type="button" data-do="toggle-product" data-id="${product.id}">${product.estado === "activo" ? `${icon("ban")} Deshabilitar producto` : `${icon("check")} Volver a activar`}</button>` : `<p class="notice notice--info">${icon("alert")} Solo el administrador puede deshabilitar productos.</p>`}
+        <p class="muted">${product.estado === "activo" ? "El producto aparece en el catálogo. Si lo deshabilitás, deja de mostrarse pero sigue en los pedidos que ya lo incluyen." : "El producto está oculto en el catálogo."}</p>
+        ${can("crear_producto") ? `<button class="btn ${product.estado === "activo" ? "btn--danger" : "btn--green"}" type="button" data-do="toggle-product" data-id="${product.id}">${product.estado === "activo" ? `Deshabilitar producto` : `Volver a activar`}</button>` : `<p class="notice notice--info">${icon("alert")} Solo el administrador puede deshabilitar productos.</p>`}
       </section>`
       }
     </div>`;
@@ -1469,7 +1358,7 @@ function productFormView(id) {
 
 /* HU-27: categorías */
 function categoriesView() {
-  return `${head("Categorías", "Se usan como filtros en la tienda en línea.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="categoria">${icon("plus")} Nueva categoría</button>`)}
+  return `${head("Categorías", "Se usan como filtros en la tienda en línea.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="categoria">Nueva categoría</button>`)}
     <div class="table-wrap"><table><thead><tr><th>Categoría</th><th class="num">Productos activos</th><th>Estado</th><th class="num">Acciones</th></tr></thead><tbody>
     ${db.categories
       .map((category) => {
@@ -1477,8 +1366,8 @@ function categoriesView() {
           (p) => p.categoria === category.nombre && p.estado === "activo",
         ).length;
         return `<tr><td><strong>${esc(category.nombre)}</strong></td><td class="num">${count}</td><td>${badge(category.estado, category.estado === "activo" ? "Activa" : "Inactiva")}</td>
-        <td class="num"><div class="btn-row" style="justify-content:flex-end">
-          <button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="categoria" data-id="${category.id}">${icon("edit")} Renombrar</button>
+        <td class="num"><div class="btn-row">
+          <button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="categoria" data-id="${category.id}">Renombrar</button>
           <button class="btn ${category.estado === "activo" ? "btn--danger" : "btn--ghost"} btn--sm" type="button" data-do="toggle-category" data-id="${category.id}">${category.estado === "activo" ? "Deshabilitar" : "Activar"}</button>
         </div></td></tr>`;
       })
@@ -1491,7 +1380,7 @@ function inventoryView() {
   const active = db.products
     .filter((product) => product.estado === "activo")
     .sort((a, b) => a.stock - b.stock);
-  return `${head("Inventario", "Existencias por producto. Cada cambio queda registrado con motivo y responsable.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="movimiento">${icon("plus")} Registrar movimiento</button>`)}
+  return `${head("Inventario", "Existencias por producto. Cada cambio queda registrado con motivo y responsable.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="movimiento">Registrar movimiento</button>`)}
     <div class="grid-2">
       <div class="table-wrap"><table><thead><tr><th>Producto</th><th class="num">Disponibles</th><th class="num"></th></tr></thead><tbody>
         ${active
@@ -1532,13 +1421,13 @@ function customersView() {
     <div class="toolbar"><div class="search">${icon("search")}<input type="search" placeholder="Buscar por nombre, teléfono o correo" value="${esc(ui.customerSearch)}" data-input="customerSearch" aria-label="Buscar clientes" /></div></div>
     <div class="table-wrap">${
       rows.length
-        ? `<table><thead><tr><th>Cliente</th><th class="hide-sm">Teléfono</th><th class="hide-sm">Correo</th><th class="num">Pedidos</th></tr></thead><tbody>
+        ? `<table><thead><tr><th>Cliente</th><th>Teléfono</th><th>Correo</th><th class="num">Pedidos</th></tr></thead><tbody>
       ${rows
         .map(
           (
             customer,
-          ) => `<tr data-href="#/clientes/${customer.id}"><td><div class="cell-main"><span class="avatar">${esc(customer.nombre[0])}</span><a href="#/clientes/${customer.id}"><strong>${esc(customer.nombre)}</strong></a></div></td>
-        <td class="hide-sm">${esc(customer.telefono)}</td><td class="hide-sm">${esc(customer.correo)}</td>
+          ) => `<tr data-href="#/clientes/${customer.id}"><td><div class="cell-main"><a href="#/clientes/${customer.id}"><strong>${esc(customer.nombre)}</strong></a></div></td>
+        <td>${esc(customer.telefono)}</td><td>${esc(customer.correo)}</td>
         <td class="num">${db.orders.filter((order) => order.clienteId === customer.id).length}</td></tr>`,
         )
         .join("")}
@@ -1575,7 +1464,7 @@ function customerDetailView(id) {
           <div><dt>Teléfono</dt><dd>${esc(customer.telefono)}</dd></div>
           <div><dt>Dirección</dt><dd>${esc(customer.direccion)}</dd></div>
         </dl>
-        <a class="btn btn--green" style="margin-top:16px" href="https://wa.me/506${customer.telefono}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn--green" href="https://wa.me/506${customer.telefono}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </section>
     </div>`;
 }
@@ -1600,7 +1489,7 @@ function contentView(tab = "negocio") {
   const toggle = (kind, item) =>
     `<button class="btn ${item.estado === "activo" ? "btn--danger" : "btn--ghost"} btn--sm" type="button" data-do="toggle-content" data-kind="${kind}" data-id="${item.id}">${item.estado === "activo" ? "Retirar" : "Publicar"}</button>`;
   const editBtn = (modal, id) =>
-    `<button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="${modal}" data-id="${id}">${icon("edit")} Editar</button>`;
+    `<button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="${modal}" data-id="${id}">Editar</button>`;
   let body = "";
 
   if (tab === "negocio") {
@@ -1613,45 +1502,45 @@ function contentView(tab = "negocio") {
       ${fld({ name: "horario", label: "Horario", value: b.values.horario, wide: true, required: false })}
       ${fld({ name: "instagram", label: "Enlace de Instagram", value: b.values.instagram, error: b.errors.instagram, required: false })}
       ${fld({ name: "facebook", label: "Enlace de Facebook", value: b.values.facebook, error: b.errors.facebook, required: false })}
-    </div><div class="btn-row"><button class="btn btn--primary" type="submit">${icon("check")} Guardar cambios</button></div>
+    </div><div class="btn-row"><button class="btn btn--primary" type="submit">Guardar cambios</button></div>
     <p class="fld__hint">La landing muestra los cambios en su próxima actualización.</p></form>`;
   }
   if (tab === "promociones") {
-    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="promocion">${icon("plus")} Nueva promoción</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Promoción</th><th class="hide-sm">Producto</th><th>Vigencia</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
+    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="promocion">Nueva promoción</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Promoción</th><th>Producto</th><th>Vigencia</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
       ${db.promotions
         .map(
           (
             promo,
-          ) => `<tr><td><strong>${esc(promo.titulo)}</strong><br><small class="muted">-${promo.descuento} %</small></td><td class="hide-sm">${esc(productOf(promo.productoId)?.nombre)}</td>
-        <td>${dmy(promo.inicio)} – ${dmy(promo.fin)}</td><td>${validity(promo)}</td><td class="num"><div class="btn-row" style="justify-content:flex-end">${editBtn("promocion", promo.id)}${toggle("promotions", promo)}</div></td></tr>`,
+          ) => `<tr><td><strong>${esc(promo.titulo)}</strong><br><small class="muted">-${promo.descuento} %</small></td><td>${esc(productOf(promo.productoId)?.nombre)}</td>
+        <td>${dmy(promo.inicio)} – ${dmy(promo.fin)}</td><td>${validity(promo)}</td><td class="num"><div class="btn-row">${editBtn("promocion", promo.id)}${toggle("promotions", promo)}</div></td></tr>`,
         )
         .join("")}
       </tbody></table></div>`;
   }
   if (tab === "eventos") {
-    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="evento">${icon("plus")} Nuevo evento</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Evento</th><th>Fecha</th><th class="hide-sm">Ubicación</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
+    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="evento">Nuevo evento</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Evento</th><th>Fecha</th><th>Ubicación</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
       ${db.events
         .map(
           (
             event,
           ) => `<tr><td><strong>${esc(event.nombre)}</strong></td><td>${dmy(event.fecha)}<br><small class="muted">${event.inicio} – ${event.fin}</small></td>
-        <td class="hide-sm">${event.presencial ? esc(event.ubicacion) : "Virtual"}</td><td>${validity({ ...event, inicio: event.fecha, fin: event.fecha })}</td>
-        <td class="num"><div class="btn-row" style="justify-content:flex-end">${editBtn("evento", event.id)}${toggle("events", event)}</div></td></tr>`,
+        <td>${event.presencial ? esc(event.ubicacion) : "Virtual"}</td><td>${validity({ ...event, inicio: event.fecha, fin: event.fecha })}</td>
+        <td class="num"><div class="btn-row">${editBtn("evento", event.id)}${toggle("events", event)}</div></td></tr>`,
         )
         .join("")}
       </tbody></table></div>`;
   }
   if (tab === "multimedia") {
-    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="multimedia">${icon("plus")} Nueva publicación</button></div>
+    body = `<div class="toolbar"><button class="btn btn--primary" type="button" data-do="modal" data-modal="multimedia">Nueva publicación</button></div>
       <div class="table-wrap"><table><thead><tr><th>Publicación</th><th>Tipo</th><th>Periodo</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
       ${db.media
         .map(
           (
             item,
           ) => `<tr><td><strong>${esc(item.titulo)}</strong></td><td>${item.tipo === "video" ? "Video" : "Imagen"}</td><td>${dmy(item.inicio)}${item.fin ? ` – ${dmy(item.fin)}` : ""}</td>
-        <td>${validity(item)}</td><td class="num"><div class="btn-row" style="justify-content:flex-end">${editBtn("multimedia", item.id)}${toggle("media", item)}</div></td></tr>`,
+        <td>${validity(item)}</td><td class="num"><div class="btn-row">${editBtn("multimedia", item.id)}${toggle("media", item)}</div></td></tr>`,
         )
         .join("")}
       </tbody></table></div>`;
@@ -1665,7 +1554,7 @@ function contentView(tab = "negocio") {
 /* HU-14: visitas del doctor */
 function visitsView() {
   const rows = [...db.visits].sort((a, b) => a.fecha.localeCompare(b.fecha));
-  return `${head("Visitas del doctor", "Solo las visitas confirmadas se publican en la landing.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="visita">${icon("plus")} Nueva visita</button>`)}
+  return `${head("Visitas del doctor", "Solo las visitas confirmadas se publican en la landing.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="visita">Nueva visita</button>`)}
     <div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Fecha</th><th>Horario</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
       ${rows
         .map(
@@ -1673,7 +1562,7 @@ function visitsView() {
             visit,
           ) => `<tr><td><strong>${esc(visit.doctor)}</strong><br><small class="muted">${esc(visit.especialidad)}</small></td><td>${dmy(visit.fecha)}</td><td>${visit.inicio} – ${visit.fin}</td>
         <td>${badge(visit.estado, VISIT_STATUS[visit.estado])}${visit.estado === "confirmada" && visit.fecha >= today() ? `<br><small class="muted">Publicada en la landing</small>` : ""}</td>
-        <td class="num"><div class="btn-row" style="justify-content:flex-end"><button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="visita" data-id="${visit.id}">${icon("edit")} Editar</button>
+        <td class="num"><div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="visita" data-id="${visit.id}">Editar</button>
           ${visit.estado !== "cancelada" ? `<button class="btn btn--danger btn--sm" type="button" data-do="cancel-visit" data-id="${visit.id}">Cancelar</button>` : ""}</div></td></tr>`,
         )
         .join("")}
@@ -1682,20 +1571,20 @@ function visitsView() {
 
 /* HU-15: usuarios */
 function usersView() {
-  return `${head("Usuarios", "Cuentas del personal y su rol.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="usuario">${icon("plus")} Nuevo usuario</button>`)}
-    <div class="table-wrap"><table><thead><tr><th>Usuario</th><th class="hide-sm">Correo</th><th>Rol</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
+  return `${head("Usuarios", "Cuentas del personal y su rol.", `<button class="btn btn--primary" type="button" data-do="modal" data-modal="usuario">Nuevo usuario</button>`)}
+    <div class="table-wrap"><table><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th class="num"></th></tr></thead><tbody>
       ${db.users
         .map(
           (
             user,
-          ) => `<tr><td><div class="cell-main"><span class="avatar">${esc(user.nombre[0])}</span><strong>${esc(user.nombre)}${user.id === sessionId ? " (vos)" : ""}</strong></div></td>
-        <td class="hide-sm">${esc(user.correo)}</td><td>${ROLES[user.rol].label}</td><td>${badge(user.estado, user.estado === "activo" ? "Activo" : "Deshabilitado")}</td>
-        <td class="num"><div class="btn-row" style="justify-content:flex-end"><button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="usuario" data-id="${user.id}">${icon("edit")} Editar</button>
+          ) => `<tr><td><div class="cell-main"><strong>${esc(user.nombre)}${user.id === sessionId ? " (vos)" : ""}</strong></div></td>
+        <td>${esc(user.correo)}</td><td>${ROLES[user.rol].label}</td><td>${badge(user.estado, user.estado === "activo" ? "Activo" : "Deshabilitado")}</td>
+        <td class="num"><div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-do="modal" data-modal="usuario" data-id="${user.id}">Editar</button>
           ${user.id !== sessionId ? `<button class="btn ${user.estado === "activo" ? "btn--danger" : "btn--ghost"} btn--sm" type="button" data-do="toggle-user" data-id="${user.id}">${user.estado === "activo" ? "Deshabilitar" : "Activar"}</button>` : ""}</div></td></tr>`,
         )
         .join("")}
     </tbody></table></div>
-    <section class="card" style="margin-top:20px"><h2 class="card__title">Permisos por rol</h2>
+    <section class="card card--wide"><h2 class="card__title">Permisos por rol</h2>
       <div class="table-wrap"><table><thead><tr><th>Acción</th>${Object.values(ROLES)
         .map((r) => `<th>${r.label}</th>`)
         .join("")}</tr></thead><tbody>
@@ -1733,19 +1622,24 @@ function usersView() {
 
 /* HU-34: inicio de sesión */
 function loginScreen(error = "", email = "") {
-  const packs = [db.products[2], db.products[0], db.products[3]].map(art).join("");
-  return `<section class="login__art"><div class="login__packs">${packs}</div>
-      <h1>El panel de Nativa 360.</h1><p>Productos, inventario, pedidos y contenido del sitio en un solo lugar.</p></section>
-    <section class="login__form"><form class="login__box form" data-form="login" novalidate>
-      <div><h2>Ingresar al panel</h2><p class="muted">Usá tu cuenta del personal.</p></div>
-      ${error ? `<p class="notice notice--error">${icon("alert")} ${error}</p>` : ""}
+  return `<section class="login__form"><form class="login__box form" data-form="login" novalidate>
+      <p class="brand">Nativa 360</p>
+      <h1>Ingresar al panel</h1>
+      ${error ? `<p class="notice notice--error">${error}</p>` : ""}
       ${fld({ name: "correo", label: "Correo", type: "email", value: email, attrs: 'autocomplete="username"' })}
       ${fld({ name: "clave", label: "Contraseña", type: "password", attrs: 'autocomplete="current-password"' })}
       <button class="btn btn--primary" type="submit">Ingresar</button>
-      <div class="demo-accounts"><strong>Cuentas de prueba (contraseña nativa360)</strong>
-        ${db.users.map((user) => `<button type="button" data-do="fill-login" data-email="${user.correo}"><span>${esc(user.correo)}</span><span class="muted">${user.estado === "activo" ? ROLES[user.rol].label : "Deshabilitada"}</span></button>`).join("")}
+      <div class="demo-accounts"><p>Cuentas de prueba, contraseña nativa360</p>
+        ${db.users
+          .filter((user) => user.clave)
+          .map(
+            (user) =>
+              `<button type="button" data-do="fill-login" data-email="${esc(user.correo)}"><span>${esc(user.correo)}</span><span>${user.estado === "activo" ? ROLES[user.rol].label : "Deshabilitada"}</span></button>`,
+          )
+          .join("")}
       </div>
-    </form></section>`;
+    </form></section>
+    <div class="login__photo"><img src="../../../e-com/docs/prototype/img/rueda.webp" alt="" /></div>`;
 }
 
 /* ---------- Estructura y enrutador ---------- */
@@ -1760,14 +1654,14 @@ function renderChrome() {
   $("[data-nav]").innerHTML = MODULES.filter((module) => canSee(module.id))
     .map(
       (module) =>
-        `<a class="side__link" href="${module.path}" ${module.id === current ? 'aria-current="page"' : ""}>${icon(module.icon)}<span>${module.label}</span>${module.id === "pedidos" && pending ? `<span class="side__count">${pending}</span>` : ""}</a>`,
+        `<a class="side__link" href="${module.path}" ${module.id === current ? 'aria-current="page"' : ""}><span>${module.label}</span>${module.id === "pedidos" && pending ? `<span class="side__count">${pending}</span>` : ""}</a>`,
     )
     .join("");
   $("[data-side-foot]").innerHTML =
-    `<strong>Prototipo</strong>Datos de ejemplo guardados en este navegador.<br><button class="btn btn--ghost btn--sm" style="margin-top:10px" type="button" data-do="reset">Restablecer datos</button>`;
+    `<p>Prototipo con datos de ejemplo guardados en este navegador.</p><button class="btn btn--ghost btn--sm" type="button" data-do="reset">Restablecer datos</button>`;
   $("[data-user]").innerHTML =
-    `<span class="avatar">${esc(user.nombre[0])}</span><span class="bar__who"><strong>${esc(user.nombre)}</strong><span>${role().label}</span></span>
-    <button class="btn btn--ghost btn--sm" type="button" data-do="logout" aria-label="Cerrar sesión">${icon("logout")}<span class="hide-sm">Cerrar sesión</span></button>`;
+    `<span class="bar__who"><strong>${esc(user.nombre)}</strong><span>${role().label}</span></span>
+    <button class="btn btn--ghost btn--sm" type="button" data-do="logout" >Cerrar sesión</button>`;
   $("[data-role-switch]").innerHTML = db.users
     .filter((item) => item.estado === "activo")
     .map(
@@ -1845,11 +1739,25 @@ function render() {
     );
 
   view.innerHTML = html;
+  labelCells();
   if (route !== lastRoute) {
     window.scrollTo(0, 0);
     $("[data-side]").classList.remove("side--open");
+    $(".bar__menu").setAttribute("aria-expanded", "false");
   }
   lastRoute = route;
+}
+
+/** En celular cada fila se ve como tarjeta: la celda toma el nombre de su columna. */
+function labelCells() {
+  view.querySelectorAll("table").forEach((table) => {
+    const labels = [...table.querySelectorAll("th")].map((cell) => cell.textContent);
+    table.querySelectorAll("tbody tr").forEach((row) => {
+      [...row.cells].forEach((cell, index) => {
+        cell.dataset.label = labels[index] ?? "";
+      });
+    });
+  });
 }
 
 function refresh(message) {
@@ -1877,7 +1785,10 @@ document.addEventListener("click", (event) => {
   if (!target) return;
   const { do: action, id } = target.dataset;
 
-  if (action === "menu") $("[data-side]").classList.toggle("side--open");
+  if (action === "menu") {
+    const open = $("[data-side]").classList.toggle("side--open");
+    $(".bar__menu").setAttribute("aria-expanded", String(open));
+  }
   if (action === "close-modal") closeModal();
   if (action === "logout") {
     sessionId = null;
@@ -2057,18 +1968,12 @@ document.addEventListener("submit", (event) => {
     if (product) {
       Object.assign(product, data);
     } else {
-      const palette = ["#2b5c9e", "#3a9a5b", "#e98a2c", "#7b5ea7"];
       db.products.push({
         id: Date.now(),
         codigo: values.codigo.trim().toUpperCase(),
         stock: Number(values.stock) || 0,
         estado: "activo",
-        pack: [
-          "frasco",
-          palette[db.products.length % palette.length],
-          values.nombre.trim().slice(0, 9).toUpperCase(),
-        ],
-        tinte: "#eaf2fb",
+        foto: "",
         ...data,
       });
     }
@@ -2102,6 +2007,14 @@ document.addEventListener("submit", (event) => {
 dialog.addEventListener("close", () => {
   activeModal = null;
 });
+
+document.addEventListener(
+  "error",
+  (event) => {
+    if (event.target.matches?.(".thumb[data-picture]")) event.target.outerHTML = NO_PICTURE;
+  },
+  true,
+);
 
 window.addEventListener("hashchange", render);
 render();

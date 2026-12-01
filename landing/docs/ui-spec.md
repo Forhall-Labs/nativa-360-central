@@ -16,6 +16,9 @@ HU-16 to HU-21 with example data; the "Ver tienda" buttons open the
 - `?demo=vacio` simulates no featured products, news or doctor visits.
 - Colors are defined once in `:root` of `prototype/styles.css`; replace them
   with the official brand colors when they are available.
+- Photos are placeholders shared with the online store prototype
+  (`e-com/docs/prototype/img/`); replace them with the store's own photos. The
+  credits are in the online store footer. Dates are relative to today.
 
 ## Visual identity
 

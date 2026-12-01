@@ -84,7 +84,12 @@
     "steth",
     "telefono",
     "ubicacion",
-    "whatsapp"
+    "whatsapp",
+    "espirulina",
+    "proteina",
+    "propoleo",
+    "creditos",
+    "Gabarito"
   ],
   "ignorePaths": [
     "node_modules",
