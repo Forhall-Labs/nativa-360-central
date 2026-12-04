@@ -22,7 +22,7 @@ table.
 
 | Table                    | Main fields                                                                                                                                                     |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `negocio`                | nombre, descripcion, telefono, whatsapp, direccion, correo, instagram_url, facebook_url                                                                         |
+| `negocio`                | negocio_id, nombre, descripcion, direccion, telefono, whatsapp, correo, horario (free text), instagram_url, facebook_url, fecha_creacion, fecha_modificacion    |
 | `categorias`             | categoria_id, nombre, estado                                                                                                                                    |
 | `productos`              | producto_id, codigo (unique), nombre, descripcion, precio, imagen_url, categoria_id, destacado, estado (activo/inactivo)                                        |
 | `inventarios`            | producto_id, cantidad_disponible, fecha_modificacion                                                                                                            |
@@ -41,6 +41,12 @@ table.
 | `pagos_pedido`           | pago_id, pedido_id, monto, referencia, usuario_id, fecha_creacion                                                                                               |
 | `descuentos_pedido`      | descuento_id, pedido_id, monto, motivo, usuario_id, fecha_creacion                                                                                              |
 | `zonas_envio`            | zona_envio_id, nombre, estado                                                                                                                                   |
+
+`negocio` holds a single row (the store). Only `nombre` is required; the
+landing page hides the fields that come empty. Row-level security is on:
+the policy `negocio_lectura_publica` lets the `anon` role read it and nothing
+else, so the public API reads it as `anon`. `modificado_por` is added with
+HU-32, once `usuarios` exists.
 
 Key relationships:
 
@@ -103,14 +109,15 @@ messages (RNF-05):
 }
 ```
 
-| Code | When                                                         |
-| ---- | ------------------------------------------------------------ |
-| 400  | Invalid data (Zod) or a business rule is broken.             |
-| 401  | No session or invalid token.                                 |
-| 403  | Signed in, but the role is not allowed.                      |
-| 404  | The resource does not exist or is not visible to this user.  |
-| 409  | Conflict: duplicate code or email, not enough stock (RN-05). |
-| 503  | Database or external service unavailable.                    |
+| Code | When                                                           |
+| ---- | -------------------------------------------------------------- |
+| 400  | Invalid data (Zod) or a business rule is broken.               |
+| 401  | No session or invalid token.                                   |
+| 403  | Signed in, but the role is not allowed.                        |
+| 404  | The resource does not exist or is not visible to this user.    |
+| 405  | The route exists but not for that method; sends `Allow`.       |
+| 409  | Conflict: duplicate code or email, not enough stock (RN-05).   |
+| 503  | Database or external service unavailable; sends `Retry-After`. |
 
 Messages in `message` are in Spanish, because the frontends show them to
 users as they are.
@@ -133,7 +140,7 @@ users as they are.
 - Paginated lists; indexes on `productos(nombre)`, `productos(categoria_id)`
   and `pedidos(cliente_id, estado)`.
 - Short cache for public reads (business, featured, categories); invalidated
-  when the admin panel changes them.
+  when the admin panel changes them. `GET /negocio` keeps its copy for 60 s.
 - Images in Supabase Storage, served optimized by the frontends.
 - `GET /health` checks the database connection once it is connected.
 
