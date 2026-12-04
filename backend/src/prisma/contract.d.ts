@@ -33,7 +33,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'0c0734babd6eeb868fee1f281ca96963022475611560e9f170f465daa35f8599'>;
+  StorageHashBase<'77eb4fd7dcd261193412b27457511f5b0654b11b8b86cba37c93772d959b417b'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -238,10 +238,78 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
     : CodecTypes[CodecId]['json']
   : Encoded;
 
-export type FieldOutputTypes = { readonly public: Record<string, never> };
-export type FieldInputTypes = { readonly public: Record<string, never> };
-export type StorageColumnTypes = { readonly public: {} };
-export type StorageColumnInputTypes = { readonly public: {} };
+export type FieldOutputTypes = {
+  readonly public: {
+    readonly Negocio: {
+      readonly negocio_id: CodecTypes['pg/int4@1']['output'];
+      readonly nombre: CodecTypes['pg/text@1']['output'];
+      readonly descripcion: CodecTypes['pg/text@1']['output'] | null;
+      readonly direccion: CodecTypes['pg/text@1']['output'] | null;
+      readonly telefono: CodecTypes['pg/text@1']['output'] | null;
+      readonly whatsapp: CodecTypes['pg/text@1']['output'] | null;
+      readonly correo: CodecTypes['pg/text@1']['output'] | null;
+      readonly horario: CodecTypes['pg/text@1']['output'] | null;
+      readonly instagram_url: CodecTypes['pg/text@1']['output'] | null;
+      readonly facebook_url: CodecTypes['pg/text@1']['output'] | null;
+      readonly fecha_creacion: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly fecha_modificacion: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    };
+  };
+};
+export type FieldInputTypes = {
+  readonly public: {
+    readonly Negocio: {
+      readonly negocio_id: CodecTypes['pg/int4@1']['input'];
+      readonly nombre: CodecTypes['pg/text@1']['input'];
+      readonly descripcion: CodecTypes['pg/text@1']['input'] | null;
+      readonly direccion: CodecTypes['pg/text@1']['input'] | null;
+      readonly telefono: CodecTypes['pg/text@1']['input'] | null;
+      readonly whatsapp: CodecTypes['pg/text@1']['input'] | null;
+      readonly correo: CodecTypes['pg/text@1']['input'] | null;
+      readonly horario: CodecTypes['pg/text@1']['input'] | null;
+      readonly instagram_url: CodecTypes['pg/text@1']['input'] | null;
+      readonly facebook_url: CodecTypes['pg/text@1']['input'] | null;
+      readonly fecha_creacion: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly fecha_modificacion: CodecTypes['pg/timestamptz-temporal@1']['input'];
+    };
+  };
+};
+export type StorageColumnTypes = {
+  readonly public: {
+    readonly negocio: {
+      readonly correo: CodecTypes['pg/text@1']['output'] | null;
+      readonly descripcion: CodecTypes['pg/text@1']['output'] | null;
+      readonly direccion: CodecTypes['pg/text@1']['output'] | null;
+      readonly facebook_url: CodecTypes['pg/text@1']['output'] | null;
+      readonly fecha_creacion: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly fecha_modificacion: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly horario: CodecTypes['pg/text@1']['output'] | null;
+      readonly instagram_url: CodecTypes['pg/text@1']['output'] | null;
+      readonly negocio_id: CodecTypes['pg/int4@1']['output'];
+      readonly nombre: CodecTypes['pg/text@1']['output'];
+      readonly telefono: CodecTypes['pg/text@1']['output'] | null;
+      readonly whatsapp: CodecTypes['pg/text@1']['output'] | null;
+    };
+  };
+};
+export type StorageColumnInputTypes = {
+  readonly public: {
+    readonly negocio: {
+      readonly correo: CodecTypes['pg/text@1']['input'] | null;
+      readonly descripcion: CodecTypes['pg/text@1']['input'] | null;
+      readonly direccion: CodecTypes['pg/text@1']['input'] | null;
+      readonly facebook_url: CodecTypes['pg/text@1']['input'] | null;
+      readonly fecha_creacion: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly fecha_modificacion: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly horario: CodecTypes['pg/text@1']['input'] | null;
+      readonly instagram_url: CodecTypes['pg/text@1']['input'] | null;
+      readonly negocio_id: CodecTypes['pg/int4@1']['input'];
+      readonly nombre: CodecTypes['pg/text@1']['input'];
+      readonly telefono: CodecTypes['pg/text@1']['input'] | null;
+      readonly whatsapp: CodecTypes['pg/text@1']['input'] | null;
+    };
+  };
+};
 export type TypeMaps = TypeMapsType<
   CodecTypes,
   QueryOperationTypes,
@@ -258,7 +326,84 @@ type ContractBase = Omit<
       readonly public: {
         readonly id: 'public';
         readonly kind: 'postgres-schema';
-        readonly entries: { readonly table: {} };
+        readonly entries: {
+          readonly table: {
+            readonly negocio: {
+              columns: {
+                readonly negocio_id: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                };
+                readonly nombre: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                };
+                readonly descripcion: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly direccion: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly telefono: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly whatsapp: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly correo: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly horario: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly instagram_url: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly facebook_url: {
+                  readonly nativeType: 'text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                };
+                readonly fecha_creacion: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                };
+                readonly fecha_modificacion: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                };
+              };
+              primaryKey: { readonly columns: readonly ['negocio_id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+          };
+        };
       };
     };
     readonly storageHash: StorageHash;
@@ -267,11 +412,91 @@ type ContractBase = Omit<
 > & {
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
-  readonly roots: Record<string, never>;
+  readonly roots: {
+    readonly negocio: { readonly namespace: 'public' & NamespaceId; readonly model: 'Negocio' };
+  };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
-        readonly models: Record<string, never>;
+        readonly models: {
+          readonly Negocio: {
+            readonly fields: {
+              readonly negocio_id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly nombre: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly descripcion: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly direccion: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly telefono: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly whatsapp: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly correo: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly horario: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly instagram_url: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly facebook_url: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly fecha_creacion: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                };
+              };
+              readonly fecha_modificacion: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'negocio';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly negocio_id: { readonly column: 'negocio_id' };
+                readonly nombre: { readonly column: 'nombre' };
+                readonly descripcion: { readonly column: 'descripcion' };
+                readonly direccion: { readonly column: 'direccion' };
+                readonly telefono: { readonly column: 'telefono' };
+                readonly whatsapp: { readonly column: 'whatsapp' };
+                readonly correo: { readonly column: 'correo' };
+                readonly horario: { readonly column: 'horario' };
+                readonly instagram_url: { readonly column: 'instagram_url' };
+                readonly facebook_url: { readonly column: 'facebook_url' };
+                readonly fecha_creacion: { readonly column: 'fecha_creacion' };
+                readonly fecha_modificacion: { readonly column: 'fecha_modificacion' };
+              };
+            };
+          };
+        };
       };
     };
   };

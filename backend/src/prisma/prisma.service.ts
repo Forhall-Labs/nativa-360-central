@@ -28,6 +28,15 @@ export class PrismaService {
     return client.asUser(jwt);
   }
 
+  /**
+   * Rol público (anon) de Supabase, para las rutas sin sesión: solo ve lo que
+   * las políticas RLS le permiten leer.
+   */
+  async forAnon(): Promise<RoleBoundDb<Contract>> {
+    const client = await this.getClient();
+    return client.asAnon();
+  }
+
   /** Bypassa RLS. Reservado para jobs de background sin JWT de un request. */
   async forServiceRole(): Promise<ServiceRoleDb<Contract>> {
     const client = await this.getClient();

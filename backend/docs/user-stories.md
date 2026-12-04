@@ -75,14 +75,19 @@ Feature: Business information API
     When GET /negocio is called
     Then facebook_url is null in the response
 
+  Scenario: Negative – the business information is not registered yet
+    Given the negocio table has no row
+    When GET /negocio is called
+    Then the response is 404 with the message "La información del negocio todavía no está registrada."
+
   Scenario: Error – the database does not respond
     Given the database is unavailable and nothing is cached
     When GET /negocio is called
-    Then the response is 503
+    Then the response is 503 with a Retry-After header
 
   Scenario: Validation – only GET is public
-    When PUT /negocio is called
-    Then the response is 404 or 405
+    When PUT, POST, PATCH or DELETE /negocio is called
+    Then the response is 405 with the header "Allow: GET, HEAD"
 ```
 
 <a id="hu-32"></a>
