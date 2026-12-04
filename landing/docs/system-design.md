@@ -40,12 +40,36 @@ A single page (`/`) with sections:
 ## Rendering and data
 
 - Server-rendered with periodic revalidation (ISR), so it loads fast and is
-  indexed by search engines without hitting the API on every visit.
+  indexed by search engines without hitting the API on every visit. The page
+  regenerates every 5 minutes (`revalidate = 300` in `app/page.tsx`), and
+  `GET /negocio` is read with the same value and a 5 s timeout.
 - Each section that depends on the API works on its own: if one fails, that
   section is hidden and the rest of the page stays visible.
-- The minimum contact information (phone and WhatsApp) has a fallback value
-  so it is never empty.
+- The minimum contact information has a fallback value so it is never empty:
+  if `GET /negocio` fails, the page shows the store's name, the address from
+  the SRS and the phone in `TELEFONO_RESPALDO` (hidden when it is not set).
+  The WhatsApp fallback comes with HU-17.
 - Images use `next/image` to be served optimized.
+
+## Introduction and motion (HU-01)
+
+- The introduction (`features/negocio/components/Valle.tsx`) shows the store's
+  name split around a product photo, over the Pérez Zeledón valley (sky, hills,
+  mist and two-piece gelatin capsules drawn in SVG and CSS, in the brand colors
+  of `app/globals.css`). Capsules far from or close to the "camera" are
+  blurred, like depth of field in a product photo.
+- The product photo is a real store product with a transparent background, in
+  `public/productos/`, served with `next/image`. It is decorative (`alt=""`),
+  like the hills and capsules: screen readers get the name and description.
+- One typeface for the whole site: Archivo (`next/font/google`), using its
+  width axis for the name.
+- The only animation is in `animarValle.ts`, with GSAP and ScrollTrigger
+  through `useGSAP`: a short entrance on load, then the section is pinned
+  while scrolling and the photo, words, capsules, hills and mist move with the
+  scroll. With `prefers-reduced-motion: reduce` nothing moves and the content
+  stays readable. On phones the scroll range is shorter.
+- Inside the introduction the keyboard focus outline is white, because the
+  accent green does not reach 3:1 against the blue sky.
 
 ## Folder structure
 
@@ -65,11 +89,12 @@ src/
 
 ## Environment variables
 
-| Variable               | Purpose                                 |
-| ---------------------- | --------------------------------------- |
-| `NEXT_PUBLIC_API_URL`  | API URL.                                |
-| `NEXT_PUBLIC_ECOM_URL` | Online store URL ("Ver tienda" button). |
+| Variable               | Purpose                                                |
+| ---------------------- | ------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`  | API URL.                                               |
+| `NEXT_PUBLIC_ECOM_URL` | Online store URL ("Ver tienda" button).                |
+| `TELEFONO_RESPALDO`    | Phone shown if the API does not respond (server only). |
 
 `NEXT_PUBLIC_ECOM_URL` is not in `.env.local.example` yet: it is added when
-the "Ver tienda" button is implemented (HU-01). The Supabase variables in the
+the "Ver tienda" button is implemented (HU-19). The Supabase variables in the
 example are not used, because the landing page has no session.

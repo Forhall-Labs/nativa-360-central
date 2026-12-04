@@ -81,7 +81,15 @@
     "escribinos",
     "proteina",
     "propóleo",
-    "Gabarito"
+    "Gabarito",
+    "MAXIMO",
+    "seccion",
+    "unstub",
+    "gsap",
+    "GSAP",
+    "raiz",
+    "bisglicinato",
+    "wdth"
   ],
   "ignorePaths": [
     "node_modules",
